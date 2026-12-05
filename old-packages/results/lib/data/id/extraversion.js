@@ -8,15 +8,15 @@ module.exports = {
   results: [
     {
       score: 'low', // do not translate this line
-      text: 'Nilai Anda pada Kehati-hatian rendah, yang menunjukkan Anda adalh seorang yang introvert dan pendiam. Anda menikmati kesendirian dan aktivitas menyendiri. Sosialisasi Anda cenderung terbatas pada beberapa teman dekat.'
+      text: 'Nilai Anda pada Ekstraversi rendah, yang menunjukkan Anda adalh seorang yang introvert dan pendiam. Anda menikmati kesendirian dan aktivitas menyendiri. Sosialisasi Anda cenderung terbatas pada beberapa teman dekat.'
     },
     {
       score: 'neutral', // do not translate this line
-      text: 'Nilai Anda pada Kehati-hatian adalah rata-rata, yang menunjukkan bahwa Anda bukanlah seorang penyendiri yang pendiam atau orang yang suka mengobrol. Anda menikmati waktu bersama orang lain tetapi juga waktu sendirian.'
+      text: 'Nilai Anda pada Ekstraversi adalah rata-rata, yang menunjukkan bahwa Anda bukanlah seorang penyendiri yang pendiam atau orang yang suka mengobrol. Anda menikmati waktu bersama orang lain tetapi juga waktu sendirian.'
     },
     {
       score: 'high', // do not translate this line
-      text: 'Nilai Anda pada Kehati-hatian tinggi, yang menunjukkan Anda mudah bergaul, ramah, energik, dan lincah. Kamu lebih suka berada di sekitar orang-orang sepanjang waktu.'
+      text: 'Nilai Anda pada Ekstraversi tinggi, yang menunjukkan Anda mudah bergaul, ramah, energik, dan lincah. Kamu lebih suka berada di sekitar orang-orang sepanjang waktu.'
     }
   ],
   facets: [
