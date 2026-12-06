@@ -11,7 +11,7 @@ export async function generateMetadata(props: {
     path: '/privacy',
     title: 'Privacy notice',
     description:
-      'How Dr Elijah Ting handles Big Five results, optional contact details, and cookies on this site.'
+      'How Dr Elijah Ting, ED – L&D handles Big Five results, optional contact details, and cookies on this site.'
   });
 }
 

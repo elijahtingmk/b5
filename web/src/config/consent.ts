@@ -5,8 +5,11 @@ export const NOTICE_VERSION = '2026-10-27.1';
 
 export const practitioner = {
   name: 'Dr Elijah Ting, ED – L&D',
-  // Public credential line. "Dr" has no full stop. Keep this identical to `name`.
+  // Short form for titles, meta, cards and signatures. "Dr" has no full stop.
+  // Keep this identical to `name`.
   displayName: 'Dr Elijah Ting, ED – L&D',
+  // Full form for the first mention in a bio or consultant blurb.
+  fullName: 'Dr Elijah Ting (Executive Doctorate in L&D)',
   legalName: 'Ting Moi Kieng',
   email: 'elijah@drelijah.org',
   website: 'https://drelijah.org',
