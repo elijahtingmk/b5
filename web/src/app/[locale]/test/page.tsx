@@ -18,7 +18,7 @@ export async function generateMetadata(props: {
     path: '/test',
     title: 'Take the Big Five test',
     description:
-      '120 questions, about 10 minutes, no registration. A free Big Five personality snapshot from Dr Elijah Ting.'
+      '120 questions, about 10 minutes, no registration. A free Big Five personality snapshot from Dr Elijah Ting, ED – L&D.'
   });
 }
 

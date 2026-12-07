@@ -32,7 +32,7 @@ interface Props {
 }
 
 const HOME_DESCRIPTION =
-  'Take a free Big Five personality test from Dr Elijah Ting. Learn your traits and compare with people you know.';
+  'Take a free Big Five personality test from Dr Elijah Ting, ED – L&D. Learn your traits and compare with people you know.';
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { locale } = await props.params;
@@ -129,7 +129,7 @@ export default function Home(props: Props) {
                 )}
                 href={siteConfig.links.practice}
               >
-                Coaching with Dr Elijah Ting
+                Coaching with Dr Elijah Ting, ED – L&D
               </Link>
             </div>
             <p className='text-center text-default-600'>

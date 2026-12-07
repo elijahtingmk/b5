@@ -43,7 +43,7 @@ export default async function AboutPage(props: Props) {
         <p>
           These free tools are offered by{' '}
           <a href={practitioner.website} className='underline'>
-            {practitioner.displayName}
+            {practitioner.fullName}
           </a>
           , a leadership, workplace resilience and psychosocial safety
           practitioner based in {practitioner.location}.

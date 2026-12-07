@@ -7,7 +7,7 @@ const DEFAULT_LOCALE = 'en';
 
 const ogImage = {
   url: `${basePath}/og-image.png`,
-  alt: 'Big Five Snapshot by Dr Elijah Ting · drelijah.org'
+  alt: 'Big Five Snapshot by Dr Elijah Ting, ED – L&D · drelijah.org'
 };
 
 export function metaDescription(description: string): string {
