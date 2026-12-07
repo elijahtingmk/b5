@@ -26,13 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
     },
     {
-      url: `${basePath}/result`,
-      lastModified: new Date(),
-      alternates: {
-        languages: alternatesPageLang('/result')
-      }
-    },
-    {
       url: `${basePath}/test`,
       lastModified: new Date()
       // add lang
