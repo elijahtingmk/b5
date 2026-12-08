@@ -131,7 +131,7 @@ export type ExportTable = keyof typeof exportQueries;
 export const exportTables: { id: ExportTable; label: string }[] = [
   {
     id: 'enquiries',
-    label: 'Contact-form requests (drelijah.org and types.drelijah.org)'
+    label: 'Contact-form requests (drelijah.org, types.drelijah.org, and ECS)'
   },
   { id: 'types', label: 'types.drelijah.org leads (type when shared)' },
   {

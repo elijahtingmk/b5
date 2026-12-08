@@ -1,4 +1,10 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
+import {
+  ECS_ENQUIRY_EMAIL,
+  ecsEnquiryBody,
+  ecsEnquirySubject,
+  enquiryRelayPayload
+} from '@/config/enquiry';
 import { typeAlertLines } from '@/lib/type-share';
 
 type NotifyEnv = {
@@ -60,6 +66,8 @@ export async function sendOwnerEmail(params: {
   subject: string;
   body: string;
   replyTo?: string;
+  // Set only for ECS. The relay's default recipient is unchanged when omitted.
+  to?: string;
 }): Promise<void> {
   try {
     const { env, ctx } = await getCloudflareContext({ async: true });
@@ -74,12 +82,15 @@ export async function sendOwnerEmail(params: {
         const response = await fetch(relayUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            token: relayToken,
-            subject: params.subject,
-            body: params.body,
-            replyTo: params.replyTo
-          }),
+          body: JSON.stringify(
+            enquiryRelayPayload({
+              token: relayToken,
+              subject: params.subject,
+              body: params.body,
+              replyTo: params.replyTo,
+              to: params.to
+            })
+          ),
           redirect: 'follow'
         });
 
@@ -127,6 +138,12 @@ export type EnquiryEmailData = {
   typeCode?: string;
   typeDetail?: string;
   typeResultId?: string;
+  // Set together for an enquiry from ecstraining.com.my.
+  site?: 'ecs';
+  company?: string;
+  headcount?: string;
+  locations?: string;
+  service?: string;
 };
 
 // Sends an email via Google Apps Script relay if ENQUIRY_EMAIL_RELAY_URL and
@@ -134,6 +151,35 @@ export type EnquiryEmailData = {
 // Never throws: the submission is already saved, and a failed alert must not
 // turn into an error for the visitor.
 export async function sendEnquiryEmail(data: EnquiryEmailData): Promise<void> {
+  if (data.site === 'ecs' && data.company && data.service) {
+    // `to` asks the relay to deliver this message to the ECS inbox instead of
+    // its drelijah.org recipient. The assistant-inbox copy is applied by the
+    // relay, not here. Callers that omit site keep the previous subject, body,
+    // and payload (no `to`).
+    await sendOwnerEmail({
+      subject: ecsEnquirySubject(data.service, data.company),
+      body: ecsEnquiryBody({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        company: data.company,
+        headcount: data.headcount,
+        locations: data.locations,
+        service: data.service,
+        organisation: data.organisation,
+        needLabel: data.needLabel,
+        sizeLabel: data.sizeLabel,
+        hrdLabel: data.hrdLabel,
+        sourcePage: data.sourcePage,
+        message: data.message,
+        submittedAt: data.submittedAt
+      }),
+      replyTo: data.email,
+      to: ECS_ENQUIRY_EMAIL
+    });
+    return;
+  }
+
   const strip = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
   const orgOrName = data.organisation?.trim() || data.name;
   const subjectPrefix =

@@ -76,17 +76,39 @@ Tables:
 
 The contact pages on drelijah.org and types.drelijah.org post to
 `https://big5.drelijah.org/api/enquiry`. The endpoint only accepts posts from
-`https://drelijah.org` (and `www.`) and `https://types.drelijah.org`. It saves
-them in the `enquiries` table, sends the same Telegram alert and email as
-before, and redirects back. drelijah.org returns to `/contact?sent=1#book`
-(or `?error=…`). types.drelijah.org returns to `/contact.html?sent=1#book`,
-which is that site's contact page.
+`https://drelijah.org` (and `www.`), `https://types.drelijah.org`, and
+`https://ecstraining.com.my` (and `www.`). It saves them in the `enquiries`
+table, sends the same Telegram alert and email as before, and redirects back.
+drelijah.org returns to `/contact?sent=1#book` (or `?error=…`).
+types.drelijah.org returns to `/contact.html?sent=1#book`, which is that
+site's contact page. CORS echoes one of those origins; it is never `*`.
+
+ecstraining.com.my posts JSON (`Content-Type: application/json`) with the same
+fields as the drelijah.org form, plus `site` (`"ecs"`), `company`, `service`,
+and optional `headcount` and `locations`. `site` `"ecs"` is accepted only from
+the two ECS origins. The reply is JSON (`{"ok":true}` or
+`{"ok":false,"error":"invalid"|"verify"|"server"}`) rather than a redirect.
+That mail is addressed to `info@ecstraining.com.my` (a constant in
+`web/src/config/enquiry.ts`). The Google Apps Script relay still chooses the
+mailbox: it must use the request's `to` when that field is present, and keep
+its existing assistant-inbox copy. Until the script does that, the message
+still goes to the relay's drelijah.org recipient. The Telegram alert is sent
+either way.
 
 Bot traps: a hidden field and a minimum fill time of three seconds. To add
 Cloudflare Turnstile, create a widget for the site, set its secret as the
 Worker secret `TURNSTILE_SECRET`, and put its site key in the form's
-`data-turnstile-sitekey`. Requests appear on the admin page and via
-`pnpm run export:enquiries`.
+`data-turnstile-sitekey`. The ECS form must use that same widget. In the
+Cloudflare dashboard, open **Turnstile → that widget → Settings → Hostname
+Management → Add Hostnames** and add `ecstraining.com.my`. Adding the apex
+also covers `www.ecstraining.com.my`. Adding only `www` does not cover the
+apex. Do not create a second widget: this Worker has one `TURNSTILE_SECRET`,
+and tokens from a different widget fail siteverify. Without the hostname, the
+widget does not run on ECS (client error 110200) and the endpoint answers
+`error=verify`. ECS tokens are also checked server-side: siteverify's
+`hostname` must be `ecstraining.com.my` or `www.ecstraining.com.my`.
+drelijah.org and types are not hostname-checked. Requests appear on the admin
+page and via `pnpm run export:enquiries`.
 
 The types contact form may also send `share_type`, `type_code`,
 `type_detail`, and `type_result_id`. Those are stored only when the post
