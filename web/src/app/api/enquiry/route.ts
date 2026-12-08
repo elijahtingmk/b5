@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { getDb } from '@/db';
 import { notifyOwner, sendEnquiryEmail } from '@/lib/notify';
+import { isJsonContentType, readLimitedBody } from '@/lib/type-result';
 import {
   enquiryReturnLocation,
   sharedTypeFromForm,
@@ -9,12 +10,21 @@ import {
   typeAlertLines
 } from '@/lib/type-share';
 import {
+  ECS_NOTICE_VERSION,
+  ENQUIRY_JSON_MAX,
   MAIN_SITE_NOTICE_VERSION,
   TYPES_SITE_HOST,
   TYPES_SITE_ORIGIN,
   allowedOrigins,
+  ecsAlertLines,
+  ecsJsonStrings,
+  ecsSourcePage,
+  ecsTurnstileHostOk,
+  enquiryCors,
   hrdCorp,
+  isEcsOrigin,
   needs,
+  parseEcsFields,
   sizes
 } from '@/config/enquiry';
 
@@ -47,20 +57,29 @@ const enquirySchema = z.object({
 const MIN_FILL_MS = 3000;
 
 function back(origin: string, query: string) {
-  return new Response(null, {
-    status: 303,
-    headers: {
-      Location: enquiryReturnLocation(origin, query, TYPES_SITE_ORIGIN),
-      'Cache-Control': 'no-store'
-    }
+  const headers = new Headers({
+    Location: enquiryReturnLocation(origin, query, TYPES_SITE_ORIGIN),
+    'Cache-Control': 'no-store'
+  });
+  const cors = enquiryCors(origin);
+  if (cors) {
+    for (const [name, value] of Object.entries(cors)) headers.set(name, value);
+  }
+  return new Response(null, { status: 303, headers });
+}
+
+function ecsResponse(origin: string, status: number, error?: string) {
+  return Response.json(error ? { ok: false, error } : { ok: true }, {
+    status,
+    headers: enquiryCors(origin) ?? { 'Cache-Control': 'no-store' }
   });
 }
 
-async function turnstileOk(
+async function turnstileResult(
   secret: string,
   token: string,
   ip: string | null
-): Promise<boolean> {
+): Promise<{ success: boolean; hostname?: string }> {
   const body = new FormData();
   body.append('secret', secret);
   body.append('response', token);
@@ -69,18 +88,33 @@ async function turnstileOk(
     'https://challenges.cloudflare.com/turnstile/v0/siteverify',
     { method: 'POST', body }
   );
-  const data = (await res.json()) as { success?: boolean };
-  return data.success === true;
+  const data = (await res.json()) as { success?: boolean; hostname?: string };
+  return {
+    success: data.success === true,
+    hostname: typeof data.hostname === 'string' ? data.hostname : undefined
+  };
+}
+
+export async function OPTIONS(request: Request) {
+  const headers = enquiryCors(request.headers.get('Origin'));
+  if (!headers) {
+    return new Response(null, {
+      status: 403,
+      headers: { 'Cache-Control': 'no-store' }
+    });
+  }
+  return new Response(null, { status: 204, headers });
 }
 
 // The drelijah.org contact form is a plain HTML form that posts here; we
 // answer with a redirect back to the contact page, so it works without
-// cross-origin JavaScript.
+// cross-origin JavaScript. ecstraining.com.my posts JSON and gets JSON back.
 export async function POST(request: Request) {
   const origin = request.headers.get('Origin') ?? '';
   if (!allowedOrigins.includes(origin)) {
     return new Response('Forbidden', { status: 403 });
   }
+  if (isEcsOrigin(origin)) return postEcsEnquiry(request, origin);
 
   let form: FormData;
   try {
@@ -99,12 +133,21 @@ export async function POST(request: Request) {
     return back(origin, 'sent=1');
   }
 
+  // site "ecs" is accepted only from the ECS origins, handled above.
+  if ((field('site') ?? '').trim() === 'ecs') {
+    return back(origin, 'error=invalid');
+  }
+
   const { env } = await getCloudflareContext({ async: true });
   const secret = (env as { TURNSTILE_SECRET?: string }).TURNSTILE_SECRET;
   if (secret) {
     const token = field('cf-turnstile-response') ?? '';
     const ip = request.headers.get('CF-Connecting-IP');
-    if (!token || !(await turnstileOk(secret, token, ip).catch(() => false))) {
+    const checked = await turnstileResult(secret, token, ip).catch(() => ({
+      success: false,
+      hostname: undefined
+    }));
+    if (!token || !checked.success) {
       return back(origin, 'error=verify');
     }
   }
@@ -214,4 +257,127 @@ export async function POST(request: Request) {
   );
 
   return back(origin, 'sent=1');
+}
+
+// JSON enquiry from ecstraining.com.my. Same contact fields as the drelijah.org
+// form, plus site, company, headcount, locations, and service. Answers with
+// JSON so the static site can read the result. Does not redirect.
+async function postEcsEnquiry(request: Request, origin: string) {
+  if (!isJsonContentType(request.headers.get('Content-Type'))) {
+    return ecsResponse(origin, 415, 'invalid');
+  }
+  const limited = await readLimitedBody(request, ENQUIRY_JSON_MAX);
+  if (!limited.ok) return ecsResponse(origin, limited.status, 'invalid');
+
+  let payload: unknown;
+  try {
+    payload = JSON.parse(limited.text);
+  } catch {
+    return ecsResponse(origin, 400, 'invalid');
+  }
+  const strings = ecsJsonStrings(payload);
+  if (!strings.ok) return ecsResponse(origin, 400, 'invalid');
+  const field = (name: string) => strings.fields[name];
+
+  if (
+    field('website') ||
+    (strings.started && Date.now() - strings.started < MIN_FILL_MS)
+  ) {
+    return ecsResponse(origin, 200);
+  }
+
+  const { env } = await getCloudflareContext({ async: true });
+  const secret = (env as { TURNSTILE_SECRET?: string }).TURNSTILE_SECRET;
+  if (secret) {
+    const token = field('cf-turnstile-response') ?? '';
+    const ip = request.headers.get('CF-Connecting-IP');
+    const checked = await turnstileResult(secret, token, ip).catch(() => ({
+      success: false,
+      hostname: undefined
+    }));
+    if (!token || !checked.success || !ecsTurnstileHostOk(checked.hostname)) {
+      return ecsResponse(origin, 400, 'verify');
+    }
+  }
+
+  const ecs = parseEcsFields({
+    site: field('site'),
+    company: field('company'),
+    service: field('service'),
+    headcount: field('headcount'),
+    locations: field('locations')
+  });
+  const parsed = enquirySchema.safeParse({
+    name: field('name'),
+    email: field('email'),
+    organisation: field('organisation'),
+    need: field('need'),
+    size: field('size') || undefined,
+    hrd: field('hrd') || undefined,
+    phone: field('phone'),
+    message: field('message'),
+    from: field('from')
+  });
+  if (!ecs.ok || !parsed.success) return ecsResponse(origin, 400, 'invalid');
+  const e = parsed.data;
+  const sourcePage = ecsSourcePage(e.from);
+
+  try {
+    const db = await getDb();
+    await db
+      .prepare(
+        `INSERT INTO enquiries (name, email, organisation, need, size, hrd_corp,
+           phone, message, source_page, notice_version, type_code, type_detail,
+           type_result_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(
+        e.name,
+        e.email,
+        e.organisation ?? ecs.fields.company,
+        e.need,
+        e.size ?? null,
+        e.hrd ?? null,
+        e.phone ?? null,
+        e.message ?? null,
+        sourcePage,
+        ECS_NOTICE_VERSION,
+        null,
+        null,
+        null
+      )
+      .run();
+  } catch (error) {
+    console.error(error);
+    return ecsResponse(origin, 500, 'server');
+  }
+
+  const submittedAt = new Date().toLocaleString('en-GB', {
+    timeZone: 'Asia/Kuala_Lumpur',
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  });
+  const letter = {
+    name: e.name,
+    email: e.email,
+    phone: e.phone,
+    company: ecs.fields.company,
+    headcount: ecs.fields.headcount,
+    locations: ecs.fields.locations,
+    service: ecs.fields.service,
+    organisation: e.organisation,
+    need: e.need,
+    needLabel: needs[e.need],
+    size: e.size,
+    sizeLabel: e.size ? sizes[e.size] : undefined,
+    hrd: e.hrd,
+    hrdLabel: e.hrd ? hrdCorp[e.hrd] : undefined,
+    sourcePage,
+    message: e.message,
+    submittedAt
+  };
+
+  await sendEnquiryEmail({ ...letter, site: 'ecs' });
+  await notifyOwner(ecsAlertLines(letter).join('\n'));
+  return ecsResponse(origin, 200);
 }
