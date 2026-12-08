@@ -128,8 +128,11 @@ export function ecsJsonStrings(
       fields[name] = undefined;
       continue;
     }
-    if (typeof body[name] !== 'string') return { ok: false };
-    fields[name] = body[name];
+    // Copy before the typeof check. Indexed access is not narrowed when the
+    // key is a variable, so assigning body[name] afterwards stays `unknown`.
+    const raw = body[name];
+    if (typeof raw !== 'string') return { ok: false };
+    fields[name] = raw;
   }
 
   let started = Number.NaN;
