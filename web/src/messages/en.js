@@ -36,8 +36,8 @@ const english = {
         text: 'The test is completely free'
       },
       scientific: {
-        title: 'Scientific',
-        text: 'BigFive is a scientifically validated and reliable psychological model.'
+        title: 'Research-based',
+        text: "The 120 questions come from Johnson's (2014) public-domain IPIP-NEO-120 inventory."
       },
       translated: {
         title: 'Translated',
@@ -48,7 +48,7 @@ const english = {
       top: 'Learn to know yourself better with a <violet>free</violet>, open-source personality test.',
       subtop: 'The',
       subtop2:
-        ' is the most scientifically validated and reliable psychological model to measure personality.',
+        ' is one of the most widely researched models of personality.',
       reference: `Tests and evaluation for this site is gathered from
 <a href="http://ipip.ori.org" rel="noopener" target="_blank">ipip.ori.org</a>,
 inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
