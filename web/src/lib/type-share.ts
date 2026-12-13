@@ -118,8 +118,28 @@ export function typeResultCors(
   };
 }
 
+// The page that shows one saved types result. English only, like the RIASEC
+// result page, and not indexed.
+export const TYPE_RESULT_PAGE_BASE = 'https://big5.drelijah.org/types/result';
+
+export function typeResultUrl(typeResultId: string): string {
+  return `${TYPE_RESULT_PAGE_BASE}/${typeResultId}`;
+}
+
+// The stored detail is "E/I 36 Extraverted, 50% from the midpoint; N/S ...".
+// One entry per letter-pair, for the result page.
+export function typeDetailParts(
+  typeDetail: string | null | undefined
+): string[] {
+  return (typeDetail ?? '')
+    .split(';')
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 // Lines added to the existing Telegram and email alerts. Empty unless a type
 // or result number was actually stored, which only happens after opt-in.
+// A stored result number also gets a link to its result page.
 export function typeAlertLines(
   typeCode: string | null | undefined,
   typeDetail: string | null | undefined,
@@ -128,7 +148,10 @@ export function typeAlertLines(
   const lines: string[] = [];
   if (typeCode) lines.push(`Type: ${typeCode}`);
   if (typeDetail) lines.push(`Type detail: ${typeDetail}`);
-  if (typeResultId) lines.push(`Result number: ${typeResultId}`);
+  if (typeResultId) {
+    lines.push(`Result number: ${typeResultId}`);
+    lines.push(`Result: ${typeResultUrl(typeResultId)}`);
+  }
   return lines;
 }
 

@@ -42,7 +42,9 @@ import {
   sharedTypeFromForm,
   sourcePageFor,
   typeAlertLines,
-  typeResultCors
+  typeDetailParts,
+  typeResultCors,
+  typeResultUrl
 } from '../src/lib/type-share.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -222,10 +224,12 @@ test('alerts mention a type only when one was stored', () => {
   assert.deepEqual(typeAlertLines(stored.typeCode, stored.typeDetail, SERIAL), [
     'Type: ENTJ',
     'Type detail: Te then Ni',
-    `Result number: ${SERIAL}`
+    `Result number: ${SERIAL}`,
+    `Result: https://big5.drelijah.org/types/result/${SERIAL}`
   ]);
   assert.deepEqual(typeAlertLines(null, null, SERIAL), [
-    `Result number: ${SERIAL}`
+    `Result number: ${SERIAL}`,
+    `Result: https://big5.drelijah.org/types/result/${SERIAL}`
   ]);
 
   const declined = sharedTypeFromForm(true, {
@@ -776,4 +780,29 @@ test('type result payload keeps the type and drops identity fields', async () =>
     csv,
     /type_results: `SELECT id, created_at, type_code, type_detail/
   );
+});
+
+test('a shared result number links to its result page', () => {
+  assert.equal(
+    typeResultUrl(SERIAL),
+    `https://big5.drelijah.org/types/result/${SERIAL}`
+  );
+  assert.deepEqual(
+    typeDetailParts(
+      'E/I 36 Extraverted, 50% from the midpoint; S/N 30 evenly balanced'
+    ),
+    ['E/I 36 Extraverted, 50% from the midpoint', 'S/N 30 evenly balanced']
+  );
+  assert.deepEqual(typeDetailParts(null), []);
+  assert.deepEqual(typeDetailParts(''), []);
+
+  const page = readFileSync(
+    join(root, 'src/app/[locale]/types/result/[id]/page.tsx'),
+    'utf8'
+  );
+  assert.match(page, /getTypeResult\(/);
+  assert.match(page, /noindex: true/);
+  const action = readFileSync(join(root, 'src/actions/type-result.ts'), 'utf8');
+  assert.match(action, /FROM type_results WHERE id = \?/);
+  assert.match(action, /validId\(/);
 });
