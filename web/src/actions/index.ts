@@ -10,6 +10,7 @@ import {
 } from '@/config/consent';
 import { validId } from '@/lib/helpers';
 import { notifyOwner, sendOwnerEmail } from '@/lib/notify';
+import { feedbackEmail } from '@/lib/feedback-email';
 import { leadRoles } from '@/config/consent';
 import calculateScore from '@bigfive-org/score';
 import generateResult, {
@@ -142,6 +143,12 @@ export async function saveFeedback(
         feedback.message.slice(0, 1500)
       ].join('\n')
     );
+    const submittedAt = new Date().toLocaleString('en-GB', {
+      timeZone: 'Asia/Kuala_Lumpur',
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    });
+    await sendOwnerEmail(feedbackEmail(feedback, submittedAt));
     return {
       message: 'Sent successfully!',
       type: 'success'
