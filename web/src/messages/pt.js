@@ -37,8 +37,8 @@ const portuguese = {
         text: 'O teste é totalmente gratuito'
       },
       scientific: {
-        title: 'Científico',
-        text: 'Big Five é um modelo psicológico cientificamente validado e confiável.'
+        title: 'Baseado em pesquisa',
+        text: 'As 120 perguntas vêm do inventário IPIP-NEO-120 de Johnson (2014), de domínio público.'
       },
       translated: {
         title: 'Traduzido',

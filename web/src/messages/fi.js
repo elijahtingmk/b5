@@ -35,8 +35,8 @@ const finnish = {
         text: 'Testi on täysin ilmainen'
       },
       scientific: {
-        title: 'Tieteellinen',
-        text: 'BigFive on tieteellisesti validoitu ja luotettava psykologinen malli.'
+        title: 'Tutkimukseen perustuva',
+        text: '120 kysymystä on peräisin Johnsonin (2014) tekijänoikeusvapaasta IPIP-NEO-120-kyselystä.'
       },
       translated: {
         title: 'Käännetty',

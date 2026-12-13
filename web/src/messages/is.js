@@ -35,8 +35,8 @@ const icelandic = {
         text: 'Prófið er alveg ókeypis'
       },
       scientific: {
-        title: 'Vísindalegt',
-        text: 'BigFive er vísindalega fullgilt og áreiðanlegt sálfræðilegt líkan.'
+        title: 'Byggt á rannsóknum',
+        text: 'Spurningarnar 120 koma úr IPIP-NEO-120 spurningalista Johnsons (2014), sem er í almenningseigu.'
       },
       translated: {
         title: 'Translated',

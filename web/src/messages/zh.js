@@ -34,8 +34,8 @@ const chinese = {
         text: '测试完全免费'
       },
       scientific: {
-        title: '科学',
-        text: '五大人格是经过科学验证且可靠的心理模型'
+        title: '基于研究',
+        text: '这120道题目来自Johnson（2014）的公有领域IPIP-NEO-120量表。'
       },
       translated: {
         title: '已翻译',

@@ -35,8 +35,8 @@ const japanese = {
         text: 'テストは完全に無料です'
       },
       scientific: {
-        title: '科学的',
-        text: 'BigFiveは、科学的に検証された信頼できる心理モデルです。'
+        title: '研究に基づく',
+        text: 'この120問は、パブリックドメインであるJohnson（2014）のIPIP-NEO-120から採用しています。'
       },
       translated: {
         title: '翻訳済み',
