@@ -36,8 +36,8 @@ const indonesian = {
         text: 'Tes ini sepenuhnya gratis'
       },
       scientific: {
-        title: 'Ilmiah',
-        text: 'BigFive adalah model psikologis yang divalidasi secara ilmiah dan dapat diandalkan.'
+        title: 'Berbasis riset',
+        text: '120 pertanyaan berasal dari inventori IPIP-NEO-120 karya Johnson (2014) yang berstatus domain publik.'
       },
       translated: {
         title: 'Diterjemahkan',

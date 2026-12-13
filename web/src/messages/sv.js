@@ -35,8 +35,8 @@ const svenska = {
         text: 'Testet är helt gratis.'
       },
       scientific: {
-        title: 'Vetenskaplig',
-        text: 'Big Five är en validerad i vetenskap och pålitlig psykologisk model.'
+        title: 'Forskningsbaserat',
+        text: 'De 120 frågorna kommer från Johnsons (2014) IPIP-NEO-120-inventarium, som är fritt från upphovsrätt.'
       },
       translated: {
         title: 'Översättningar',

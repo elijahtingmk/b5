@@ -36,8 +36,8 @@ const norsk = {
         text: 'Testen er helt gratis.'
       },
       scientific: {
-        title: 'Vitenskapelig',
-        text: 'BigFive er en vitenskapelig validert og pålitelig psykologisk modell.'
+        title: 'Forskningsbasert',
+        text: 'De 120 spørsmålene kommer fra Johnsons (2014) IPIP-NEO-120-inventar, som er fritt for opphavsrett.'
       },
       translated: {
         title: 'Oversettelser',

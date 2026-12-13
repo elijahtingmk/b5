@@ -37,8 +37,8 @@ const deutsh = {
         text: 'Dieser Test ist kostenlos'
       },
       scientific: {
-        title: 'Wissenschaftlich',
-        text: 'BigFive ist ein wissenschaftlich validiertes und zuverlässiges Modell zur Persönlichkeitsmessung.'
+        title: 'Forschungsbasiert',
+        text: 'Die 120 Fragen stammen aus Johnsons (2014) gemeinfreiem IPIP-NEO-120-Inventar.'
       },
       translated: {
         title: 'Übersetzung',

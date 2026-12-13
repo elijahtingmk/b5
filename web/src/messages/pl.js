@@ -37,8 +37,8 @@ const polish = {
         text: 'Test jest całkowicie darmowy'
       },
       scientific: {
-        title: 'Naukowy',
-        text: 'BigFive jest udowodnionym naukowo i wiarygodnym modelem psychologicznym.'
+        title: 'Oparty na badaniach',
+        text: '120 pytań pochodzi z kwestionariusza IPIP-NEO-120 Johnsona (2014), będącego w domenie publicznej.'
       },
       translated: {
         title: 'Przetłumaczony',

@@ -36,8 +36,8 @@ const dansk = {
         text: 'Testen er helt gratis.'
       },
       scientific: {
-        title: 'Videnskabelig',
-        text: 'Big Five er en videnskabeligt valideret og pålidelig psykologisk model.'
+        title: 'Forskningsbaseret',
+        text: 'De 120 spørgsmål kommer fra Johnsons (2014) IPIP-NEO-120-spørgeskema, som er fri af ophavsret.'
       },
       translated: {
         title: 'Oversættelse',

@@ -36,8 +36,8 @@ const french = {
         text: 'Le test est totalement gratuit'
       },
       scientific: {
-        title: 'Scientifique',
-        text: 'BigFive est un modèle psychologique scientifiquement validé et fiable.'
+        title: 'Fondé sur la recherche',
+        text: "Les 120 questions proviennent de l'inventaire IPIP-NEO-120 de Johnson (2014), qui est dans le domaine public."
       },
       translated: {
         title: 'Traduit',
