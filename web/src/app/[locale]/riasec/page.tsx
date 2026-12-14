@@ -31,6 +31,11 @@ export default async function RiasecPage(props: Props) {
         O*NET® Interest Profiler Short Form · Holland Code (RIASEC) · 60
         activities · English only
       </p>
+      <p className='mt-4 text-default-600'>
+        The Holland Code (RIASEC: Realistic, Investigative, Artistic, Social,
+        Enterprising, Conventional) is a career-interest checklist. It helps
+        people see which kinds of work environments suit them.
+      </p>
       <Checklist />
       <OnetAttribution />
     </section>

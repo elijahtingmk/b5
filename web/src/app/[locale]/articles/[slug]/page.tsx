@@ -24,7 +24,8 @@ export const generateMetadata = async (props: {
     locale: params.locale,
     path: `/articles/${params.slug}`,
     title: post.title,
-    description: post.description
+    description: post.description,
+    noindex: true
   });
 };
 

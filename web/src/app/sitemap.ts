@@ -1,58 +1,29 @@
 import { MetadataRoute } from 'next';
-import { basePath, locales } from '@/config/site';
+import { hreflangLanguages, pageUrl } from '@/lib/indexing';
 
-const articles = [
-  'agreeableness',
-  'conscientiousness',
-  'extraversion',
-  'neuroticism',
-  'openness_to_experience',
-  'conscientiousness_longevity',
-  'bigfive_relationships',
-  'personality_diseases',
-  'the_dark_of_personality',
-  'link_between_personality_trais_psychological_needs'
-];
+// Fixed content dates, not the build clock. Home, test, RIASEC and about
+// changed with the public copy on 2026-12-14. FAQ and privacy keep the date
+// of their last content commit.
+const LAST_MODIFIED: Record<string, string> = {
+  '': '2026-12-14',
+  '/test': '2026-12-14',
+  '/riasec': '2026-12-14',
+  '/about': '2026-12-14',
+  '/faq': '2026-12-07',
+  '/privacy': '2026-12-07'
+};
+
+// Articles stay reachable but are noindex, so they are not listed.
+// /compare is translated and carries hreflang in its own metadata; it was
+// not in the previous sitemap.
+const PATHS = ['', '/test', '/riasec', '/about', '/faq', '/privacy'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const alternatesPageLang = (path: string = '') =>
-    locales.reduce((a, v) => ({ ...a, [v]: basePath + `/${v}${path}` }), {});
-  return [
-    {
-      url: basePath,
-      lastModified: new Date(),
-      alternates: {
-        languages: alternatesPageLang()
-      }
-    },
-    {
-      url: `${basePath}/test`,
-      lastModified: new Date()
-      // add lang
-    },
-    {
-      url: `${basePath}/riasec`,
-      lastModified: new Date()
-    },
-    {
-      url: `${basePath}/about`,
-      lastModified: new Date()
-    },
-    {
-      url: `${basePath}/faq`,
-      lastModified: new Date()
-    },
-    {
-      url: `${basePath}/privacy`,
-      lastModified: new Date()
-    },
-    {
-      url: `${basePath}/articles`,
-      lastModified: new Date()
-    },
-    ...articles.map((article) => ({
-      url: `${basePath}/articles/${article}`,
-      lastModified: new Date()
-    }))
-  ];
+  return PATHS.map((path) => ({
+    url: pageUrl('en', path),
+    lastModified: LAST_MODIFIED[path],
+    alternates: {
+      languages: hreflangLanguages(path)
+    }
+  }));
 }
