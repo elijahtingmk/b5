@@ -62,6 +62,7 @@ const chinese = {
     }
   },
   toolbar: {
+    types_test: '16型人格测试',
     career_interests: 'Career interests',
     home: '首頁',
     result: '结果',
@@ -184,6 +185,8 @@ const chinese = {
     name: '姓名'
   },
   results: {
+    typesLead: '想了解你的性格类型吗？',
+    typesLink: '免费做16型人格测试（40题，英文）',
     theBigFive: '五大',
     score: '得分',
     important: '重要！',

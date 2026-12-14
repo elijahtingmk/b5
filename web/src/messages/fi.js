@@ -65,6 +65,7 @@ const finnish = {
     }
   },
   toolbar: {
+    types_test: '16 tyypin testi',
     career_interests: 'Career interests',
     home: 'Koti',
     result: 'Tulos',
@@ -186,6 +187,9 @@ const finnish = {
     name: 'Nimi'
   },
   results: {
+    typesLead: 'Kiinnostaako persoonallisuustyyppisi?',
+    typesLink:
+      'Tee maksuton 16 tyypin persoonallisuustesti (40 kysymystä, englanniksi)',
     theBigFive: 'Iso viisi',
     score: 'pisteet',
     important: 'Tärkeä!',

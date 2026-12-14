@@ -119,6 +119,17 @@ const Results = ({ report, showExpanded, locale }: ResultsProps) => {
         showExpanded={!!showExpanded}
         scoreText={t('score')}
       />
+      <p className='text-center mt-10 print:hidden'>
+        {t('typesLead')}{' '}
+        <a
+          href='https://types.drelijah.org'
+          target='_blank'
+          rel='noopener'
+          className='underline'
+        >
+          {t('typesLink')}
+        </a>
+      </p>
       <LeadForm resultId={report.id} locale={locale} />
     </>
   );

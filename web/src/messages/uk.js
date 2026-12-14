@@ -66,6 +66,7 @@ inventory is from <i> Johnson's (2014) 120-item IPIP NEO-PI-R </ i> .`,
     }
   },
   toolbar: {
+    types_test: 'Тест 16 типів',
     career_interests: 'Career interests',
     home: 'Домашня сторінка',
     result: 'Результати',
@@ -192,6 +193,9 @@ inventory is from <i> Johnson's (2014) 120-item IPIP NEO-PI-R </ i> .`,
     name: "Ім'я"
   },
   results: {
+    typesLead: 'Хочете дізнатися свій тип особистості?',
+    typesLink:
+      'Пройдіть безкоштовний тест 16 типів особистості (40 запитань, англійською)',
     theBigFive: "Велика п'ятірка",
     score: 'Бали',
     important: 'Важливо!',

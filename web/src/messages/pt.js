@@ -67,6 +67,7 @@ inventário é de <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     }
   },
   toolbar: {
+    types_test: 'Teste dos 16 tipos',
     career_interests: 'Career interests',
     home: 'Início',
     result: 'Resultado',
@@ -191,6 +192,9 @@ inventário é de <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     name: 'Nome'
   },
   results: {
+    typesLead: 'Quer conhecer o seu tipo de personalidade?',
+    typesLink:
+      'Faça o teste gratuito dos 16 tipos de personalidade (40 perguntas, em inglês)',
     theBigFive: 'Os Cinco Grandes',
     score: 'pontuação',
     important: 'Importante!',

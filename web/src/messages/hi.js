@@ -64,6 +64,7 @@ const hindi = {
     }
   },
   toolbar: {
+    types_test: '16-प्रकार परीक्षण',
     career_interests: 'Career interests',
     home: 'Home',
     result: 'परिणाम',
@@ -187,6 +188,9 @@ const hindi = {
     name: 'नाम'
   },
   results: {
+    typesLead: 'अपना व्यक्तित्व प्रकार जानना चाहते हैं?',
+    typesLink:
+      'निःशुल्क 16-प्रकार व्यक्तित्व परीक्षण दें (40 प्रश्न, अंग्रेज़ी में)',
     theBigFive: 'द बिग फाइव',
     score: 'स्कोर',
     important: 'जरूरी!',
