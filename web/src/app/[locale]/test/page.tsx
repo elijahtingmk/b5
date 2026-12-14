@@ -6,6 +6,7 @@ import { saveTest } from '@/actions';
 import { setRequestLocale } from 'next-intl/server';
 import { TestLanguageSwitch } from './test-language-switch';
 import { pageMeta } from '@/lib/page-meta';
+import { title } from '@/components/primitives';
 
 const questionLanguages = getInfo().languages;
 
@@ -43,6 +44,17 @@ export default function TestPage(props: Props) {
   const t = useTranslations('test');
   return (
     <>
+      {locale === 'en' ? (
+        <>
+          <h1 className={title()}>Take the Big Five test</h1>
+          <p className='mt-4 mb-8 text-default-600'>
+            Answer 120 short statements about how you usually think, feel and
+            act. There are no right or wrong answers, and it takes about 10
+            minutes. Your results show the five broad traits and the six facets
+            within each.
+          </p>
+        </>
+      ) : null}
       <div className='flex'>
         <TestLanguageSwitch
           availableLanguages={questionLanguages}

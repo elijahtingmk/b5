@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import { basePath, siteConfig } from '@/config/site';
-
-// English is the default locale and is served without a prefix. /en redirects
-// to /, so the canonical URL omits /en. Other locales keep /<locale>.
-const DEFAULT_LOCALE = 'en';
+import { canonicalUrl, hreflangLanguages } from '@/lib/indexing';
 
 const ogImage = {
   url: `${basePath}/og-image.png`,
@@ -33,13 +30,17 @@ export function pageMeta({
   noindex?: boolean;
 }): Metadata {
   const branded = `${title} · drelijah.org`;
-  const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
-  const url = `${basePath}${prefix}${path}`;
+  const url = canonicalUrl(locale, path);
   const summary = metaDescription(description);
   const metadata: Metadata = {
     title: { absolute: branded },
     description: summary,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      // noindex pages stay out of the hreflang set. Indexable pages list
+      // only locales that actually translate this path; English is unprefixed.
+      ...(noindex ? {} : { languages: hreflangLanguages(path) })
+    },
     openGraph: {
       type: 'website',
       url,
@@ -56,6 +57,6 @@ export function pageMeta({
       images: ogImage
     }
   };
-  if (noindex) metadata.robots = { index: false };
+  if (noindex) metadata.robots = { index: false, follow: true };
   return metadata;
 }

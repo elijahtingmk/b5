@@ -22,7 +22,10 @@ export async function generateMetadata(props: {
   return pageMeta({
     locale,
     path: '/about',
-    title: t('about'),
+    title:
+      locale === 'en'
+        ? 'About the Big Five test and career checklist'
+        : t('about'),
     description: `A free Big Five personality snapshot and career interest checklist offered by ${practitioner.displayName}, ${practitioner.location}.`
   });
 }

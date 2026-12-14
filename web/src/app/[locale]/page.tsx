@@ -34,6 +34,9 @@ interface Props {
 const HOME_DESCRIPTION =
   'Take a free Big Five personality test from Dr Elijah Ting, ED – L&D. Learn your traits and compare with people you know.';
 
+const HOME_INTRO =
+  'This free Big Five personality test uses 120 public-domain statements from the IPIP-NEO-120 inventory and takes about 10 minutes. You receive a snapshot of five broad traits (Openness, Conscientiousness, Extraversion, Agreeableness and Neuroticism) and the six facets within each. It is offered by Dr Elijah Ting (Executive Doctorate in L&D), who uses personality and career tools in leadership and career coaching.';
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { locale } = await props.params;
   const t = await getTranslations({ locale, namespace: 'frontpage' });
@@ -98,6 +101,11 @@ export default function Home(props: Props) {
               <h2 className={subtitle({ class: 'mt-4' })}>
                 {t('description.info')}
               </h2>
+              {locale === 'en' ? (
+                <p className='mt-6 text-base md:text-lg text-default-700'>
+                  {HOME_INTRO}
+                </p>
+              ) : null}
             </div>
 
             <div className='flex flex-col md:flex-row items-center gap-4 justify-center'>

@@ -15,7 +15,8 @@ export async function generateMetadata(props: Props) {
     path: '/articles',
     title: 'Personality articles',
     description:
-      'Articles on the Big Five traits and how personality shows up in relationships, health, and daily life.'
+      'Articles on the Big Five traits and how personality shows up in relationships, health, and daily life.',
+    noindex: true
   });
 }
 
