@@ -47,8 +47,7 @@ const english = {
     description: {
       top: 'Learn to know yourself better with a <violet>free</violet>, open-source personality test.',
       subtop: 'The',
-      subtop2:
-        ' is one of the most widely researched models of personality.',
+      subtop2: ' is one of the most widely researched models of personality.',
       reference: `Tests and evaluation for this site is gathered from
 <a href="http://ipip.ori.org" rel="noopener" target="_blank">ipip.ori.org</a>,
 inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
@@ -66,6 +65,7 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     }
   },
   toolbar: {
+    types_test: '16-type test',
     career_interests: 'Career interests',
     home: 'Home',
     result: 'Result',
@@ -189,6 +189,8 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     name: 'Name'
   },
   results: {
+    typesLead: 'Curious about your personality type?',
+    typesLink: 'Take the free 16-type personality test (40 questions)',
     theBigFive: 'The Big Five',
     score: 'score',
     important: 'Important!',

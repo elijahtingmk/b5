@@ -65,6 +65,7 @@ l'inventario proviene da <i>Johnson's (2014) IPIP NEO-PI-R di 120 elementi</i>.`
     }
   },
   toolbar: {
+    types_test: 'Test dei 16 tipi',
     career_interests: 'Career interests',
     home: 'Home',
     result: 'Risultato',
@@ -191,6 +192,9 @@ l'inventario proviene da <i>Johnson's (2014) IPIP NEO-PI-R di 120 elementi</i>.`
     name: 'Nome'
   },
   results: {
+    typesLead: 'Vuoi conoscere il tuo tipo di personalità?',
+    typesLink:
+      'Fai il test gratuito dei 16 tipi di personalità (40 domande, in inglese)',
     theBigFive: 'The Big Five',
     score: 'puntazione',
     important: 'Importante!',

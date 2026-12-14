@@ -129,6 +129,10 @@ export const siteConfig = {
       href: '/riasec'
     },
     {
+      label: 'types_test',
+      href: 'https://types.drelijah.org'
+    },
+    {
       label: 'articles',
       href: '/articles'
     },

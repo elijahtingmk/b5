@@ -67,6 +67,7 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     }
   },
   toolbar: {
+    types_test: 'Тест 16 типов',
     career_interests: 'Career interests',
     home: 'Домашняя страница',
     result: 'Результаты',
@@ -194,6 +195,9 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     name: 'Имя'
   },
   results: {
+    typesLead: 'Хотите узнать свой тип личности?',
+    typesLink:
+      'Пройдите бесплатный тест 16 типов личности (40 вопросов, на английском)',
     theBigFive: 'Большая пятерка',
     score: 'Баллы',
     important: 'Важно!',

@@ -33,12 +33,23 @@ export default function Footer({ footerLinks }: FooterProps) {
       </div>
 
       <div className='w-full flex justify-center mt-12'>
-        <ul className='flex mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0'>
+        <ul className='flex flex-wrap justify-center gap-y-2 mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0'>
           {footerLinks.map((item, index) => (
             <li key={index}>
-              <Link href={item.href} className='hover:underline me-4 md:me-6'>
-                {item.label}
-              </Link>
+              {item.href.startsWith('https://') ? (
+                <a
+                  href={item.href}
+                  target='_blank'
+                  rel='noopener'
+                  className='hover:underline me-4 md:me-6'
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link href={item.href} className='hover:underline me-4 md:me-6'>
+                  {item.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -59,8 +70,8 @@ export default function Footer({ footerLinks }: FooterProps) {
 
       <p className='text-sm text-gray-500 mt-4 text-center'>
         Dr Elijah Ting holds an Executive Doctorate in Learning and Development
-        (ED – L&amp;D) from East Bridge University, a
-        private university in Paris.
+        (ED – L&amp;D) from East Bridge University, a private university in
+        Paris.
       </p>
     </footer>
   );

@@ -65,6 +65,7 @@ const japanese = {
     }
   },
   toolbar: {
+    types_test: '16タイプ診断',
     career_interests: 'Career interests',
     home: 'ホーム',
     result: '結果',
@@ -187,6 +188,8 @@ const japanese = {
     name: '名前'
   },
   results: {
+    typesLead: 'あなたの性格タイプを知りたいですか？',
+    typesLink: '無料の16タイプ性格診断を受ける（40問・英語）',
     theBigFive: 'ビッグファイブ',
     score: 'スコア',
     important: '重要！',

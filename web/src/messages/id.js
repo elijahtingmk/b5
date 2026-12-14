@@ -66,6 +66,7 @@ const indonesian = {
     }
   },
   toolbar: {
+    types_test: 'Tes 16 tipe',
     career_interests: 'Career interests',
     home: 'Rumah',
     result: 'Hasil',
@@ -192,6 +193,9 @@ const indonesian = {
     name: 'Nama'
   },
   results: {
+    typesLead: 'Ingin tahu tipe kepribadian Anda?',
+    typesLink:
+      'Ikuti tes kepribadian 16 tipe gratis (40 pertanyaan, dalam bahasa Inggris)',
     theBigFive: 'Lima Besar',
     score: 'skor',
     important: 'Penting!',

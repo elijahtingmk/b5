@@ -65,6 +65,7 @@ const thai = {
     }
   },
   toolbar: {
+    types_test: 'แบบทดสอบ 16 ประเภท',
     career_interests: 'Career interests',
     home: 'หน้าหลัก',
     result: 'ผลลัพธ์',
@@ -187,6 +188,8 @@ const thai = {
     name: 'ชื่อ'
   },
   results: {
+    typesLead: 'อยากรู้ประเภทบุคลิกภาพของคุณไหม?',
+    typesLink: 'ทำแบบทดสอบบุคลิกภาพ 16 ประเภทฟรี (40 ข้อ เป็นภาษาอังกฤษ)',
     theBigFive: 'ปัจจัย 5 อย่าง',
     score: 'คะแนน',
     important: 'สำคัญ!',

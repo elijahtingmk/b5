@@ -67,6 +67,7 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     }
   },
   toolbar: {
+    types_test: '16-Typen-Test',
     career_interests: 'Career interests',
     home: 'Startseite',
     result: 'Ergebnisse',
@@ -194,6 +195,9 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     name: 'Name'
   },
   results: {
+    typesLead: 'Neugierig auf Ihren Persönlichkeitstyp?',
+    typesLink:
+      'Machen Sie den kostenlosen 16-Typen-Persönlichkeitstest (40 Fragen, auf Englisch)',
     theBigFive: 'Die BigFive',
     score: 'Punkte',
     important: 'Wichtig!',

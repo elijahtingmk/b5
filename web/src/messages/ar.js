@@ -65,6 +65,7 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     }
   },
   toolbar: {
+    types_test: 'اختبار الأنماط الستة عشر',
     career_interests: 'Career interests',
     home: 'Home',
     result: 'النتيجة',
@@ -188,6 +189,8 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     name: 'الاسم'
   },
   results: {
+    typesLead: 'هل تودّ معرفة نمط شخصيتك؟',
+    typesLink: 'خذ اختبار الأنماط الستة عشر المجاني (40 سؤالًا، بالإنجليزية)',
     theBigFive: 'السمات الخمسة الكبرى',
     score: 'الدرجة',
     important: '!مهم',

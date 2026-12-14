@@ -65,6 +65,7 @@ const icelandic = {
     }
   },
   toolbar: {
+    types_test: '16 gerða próf',
     career_interests: 'Career interests',
     home: 'Heim',
     result: 'Niðurstaða',
@@ -187,6 +188,9 @@ const icelandic = {
     name: 'Nafn'
   },
   results: {
+    typesLead: 'Viltu vita persónuleikagerð þína?',
+    typesLink:
+      'Taktu ókeypis 16 gerða persónuleikaprófið (40 spurningar, á ensku)',
     theBigFive: 'Fimm stóru',
     score: 'mark',
     important: 'Mikilvægt!',

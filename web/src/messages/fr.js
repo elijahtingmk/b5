@@ -66,6 +66,7 @@ const french = {
     }
   },
   toolbar: {
+    types_test: 'Test des 16 types',
     career_interests: 'Career interests',
     home: 'Home',
     result: 'Résultat',
@@ -190,6 +191,9 @@ const french = {
     name: 'Nom'
   },
   results: {
+    typesLead: 'Envie de connaître votre type de personnalité ?',
+    typesLink:
+      'Faites le test gratuit des 16 types de personnalité (40 questions, en anglais)',
     theBigFive: 'Les cinq grands',
     score: 'But',
     important: 'Important!',

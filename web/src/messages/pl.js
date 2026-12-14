@@ -67,6 +67,7 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     }
   },
   toolbar: {
+    types_test: 'Test 16 typów',
     career_interests: 'Career interests',
     home: 'Strona Główna',
     result: 'Wynik',
@@ -193,6 +194,9 @@ inventory is from <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     name: 'Imię'
   },
   results: {
+    typesLead: 'Chcesz poznać swój typ osobowości?',
+    typesLink:
+      'Wypełnij bezpłatny test 16 typów osobowości (40 pytań, po angielsku)',
     theBigFive: 'Wielka Piątka',
     score: 'punktacja',
     important: 'Ważne!',

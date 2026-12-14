@@ -65,6 +65,7 @@ innholdet er fra <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     }
   },
   toolbar: {
+    types_test: '16-typerstest',
     career_interests: 'Career interests',
     home: 'Hem',
     result: 'Resultater',
@@ -187,6 +188,8 @@ innholdet er fra <i>Johnson's (2014) 120-item IPIP NEO-PI-R</i>.`,
     name: 'Namn'
   },
   results: {
+    typesLead: 'Nyfiken på din personlighetstyp?',
+    typesLink: 'Gör det kostnadsfria 16-typerstestet (40 frågor, på engelska)',
     theBigFive: 'De fem stora',
     score: 'Värdering',
     important: 'Viktigt!',
