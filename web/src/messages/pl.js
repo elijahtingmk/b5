@@ -5,7 +5,7 @@ const polish = {
   },
   seo: {
     keywords:
-      'test osobowości wielkiej piątki, big 5 test osobowości, wielka piątka, b5 test, bigfive test, cechy osobowości, bigfive, porównanie, za darmo, jordan peterson'
+      'test osobowości wielkiej piątki, big 5 test osobowości, wielka piątka, b5 test, bigfive test, cechy osobowości, bigfive, porównanie, za darmo'
   },
   frontpage: {
     seo: {

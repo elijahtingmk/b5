@@ -5,7 +5,7 @@ const dansk = {
   },
   seo: {
     keywords:
-      'big five personlighedstest, big 5 personlighedstest, b5 test, bigfive test, her er hvordan du, harald eia, sammenligne, gratis, jordan peterson'
+      'big five personlighedstest, big 5 personlighedstest, b5 test, bigfive test, her er hvordan du, harald eia, sammenligne, gratis'
   },
   frontpage: {
     seo: {

@@ -5,7 +5,7 @@ const svenska = {
   },
   seo: {
     keywords:
-      'big five personlighetstest, big 5 personlighetstest, b5 test, bigfive test, gratis, jordan peterson'
+      'big five personlighetstest, big 5 personlighetstest, b5 test, bigfive test, gratis'
   },
   frontpage: {
     seo: {

@@ -5,7 +5,7 @@ const icelandic = {
   },
   seo: {
     keywords:
-      'stór fimm persónuleikapróf, stór 5 persónuleikapróf, b5 próf, bigfive próf, persónueinkenni, bigfive, bera saman, ókeypis, Jordan Peterson '
+      'stór fimm persónuleikapróf, stór 5 persónuleikapróf, b5 próf, bigfive próf, persónueinkenni, bigfive, bera saman, ókeypis'
   },
   frontpage: {
     seo: {

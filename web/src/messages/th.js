@@ -5,7 +5,7 @@ const thai = {
   },
   seo: {
     keywords:
-      'แบบทดสอบบุคลิกภาพใหญ่ 5 อย่าง, แบบทดสอบบุคลิกภาพใหญ่ห้าอย่าง, บุคลิกภาพ 5 องค์ประกอบ, บุคลิกภาพ 5 ประการ, แบบทดสอบบุคลิกภาพ, b5 test, bigfive test, personality traits, bigfive, compare, free, jordan peterson'
+      'แบบทดสอบบุคลิกภาพใหญ่ 5 อย่าง, แบบทดสอบบุคลิกภาพใหญ่ห้าอย่าง, บุคลิกภาพ 5 องค์ประกอบ, บุคลิกภาพ 5 ประการ, แบบทดสอบบุคลิกภาพ, b5 test, bigfive test, personality traits, bigfive, compare, free'
   },
   frontpage: {
     seo: {
