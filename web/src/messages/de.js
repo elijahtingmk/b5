@@ -5,7 +5,7 @@ const deutsh = {
   },
   seo: {
     keywords:
-      'Big Five Persönlichkeitstest, Big 5 Persönlichkeitstest, B5 Test, BigFive Test, Persönlichkeitsmerkmale, bigfive, Vergleichen, Kostenlos, Jordan Perterson'
+      'Big Five Persönlichkeitstest, Big 5 Persönlichkeitstest, B5 Test, BigFive Test, Persönlichkeitsmerkmale, bigfive, Vergleichen, Kostenlos'
   },
   frontpage: {
     seo: {
@@ -42,7 +42,7 @@ const deutsh = {
       },
       translated: {
         title: 'Übersetzung',
-        text: 'Übersetzt in über 20 Sprachen.'
+        text: 'Übersetzt in 20 Sprachen.'
       }
     },
     description: {

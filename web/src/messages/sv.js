@@ -5,7 +5,7 @@ const svenska = {
   },
   seo: {
     keywords:
-      'big five personlighetstest, big 5 personlighetstest, b5 test, bigfive test, gratis, jordan peterson'
+      'big five personlighetstest, big 5 personlighetstest, b5 test, bigfive test, gratis'
   },
   frontpage: {
     seo: {
@@ -40,7 +40,7 @@ const svenska = {
       },
       translated: {
         title: 'Översättningar',
-        text: 'Testet har översatts till mer än 20 språk.'
+        text: 'Testet har översatts till 20 språk.'
       }
     },
     description: {

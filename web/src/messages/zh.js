@@ -5,7 +5,7 @@ const chinese = {
   },
   seo: {
     keywords:
-      'big five personality test, big 5 personality test, b5 test, bigfive test, personality traits, bigfive, compare, free, jordan peterson'
+      'big five personality test, big 5 personality test, b5 test, bigfive test, personality traits, bigfive, compare, free'
   },
   frontpage: {
     seo: {
@@ -39,7 +39,7 @@ const chinese = {
       },
       translated: {
         title: '已翻译',
-        text: '翻译成 20 多种语言。'
+        text: '翻译成 20 种语言。'
       }
     },
     description: {

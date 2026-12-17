@@ -5,7 +5,7 @@ const indonesian = {
   },
   seo: {
     keywords:
-      'tes kepribadian lima besar, tes kepribadian 5 besar, tes b5, tes bigfive, ciri-ciri kepribadian, bigfive, bandingkan, gratis, jordan peterson'
+      'tes kepribadian lima besar, tes kepribadian 5 besar, tes b5, tes bigfive, ciri-ciri kepribadian, bigfive, bandingkan, gratis'
   },
   frontpage: {
     seo: {
@@ -41,7 +41,7 @@ const indonesian = {
       },
       translated: {
         title: 'Diterjemahkan',
-        text: 'Diterjemahkan ke lebih dari 20 bahasa.'
+        text: 'Diterjemahkan ke 20 bahasa.'
       }
     },
     description: {

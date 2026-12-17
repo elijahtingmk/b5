@@ -5,7 +5,7 @@ const norsk = {
   },
   seo: {
     keywords:
-      'big five personlighetstest, big 5 personlighetstest, b5 test, bigfive test, sånn er du, harald eia, sammenlign, gratis, jordan peterson'
+      'big five personlighetstest, big 5 personlighetstest, b5 test, bigfive test, sånn er du, harald eia, sammenlign, gratis'
   },
   frontpage: {
     seo: {
@@ -41,7 +41,7 @@ const norsk = {
       },
       translated: {
         title: 'Oversettelser',
-        text: 'Testen er oversatt til mer enn 20 språk.'
+        text: 'Testen er oversatt til 20 språk.'
       }
     },
     description: {

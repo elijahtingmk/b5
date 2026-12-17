@@ -5,7 +5,7 @@ const thai = {
   },
   seo: {
     keywords:
-      'แบบทดสอบบุคลิกภาพใหญ่ 5 อย่าง, แบบทดสอบบุคลิกภาพใหญ่ห้าอย่าง, บุคลิกภาพ 5 องค์ประกอบ, บุคลิกภาพ 5 ประการ, แบบทดสอบบุคลิกภาพ, b5 test, bigfive test, personality traits, bigfive, compare, free, jordan peterson'
+      'แบบทดสอบบุคลิกภาพใหญ่ 5 อย่าง, แบบทดสอบบุคลิกภาพใหญ่ห้าอย่าง, บุคลิกภาพ 5 องค์ประกอบ, บุคลิกภาพ 5 ประการ, แบบทดสอบบุคลิกภาพ, b5 test, bigfive test, personality traits, bigfive, compare, free'
   },
   frontpage: {
     seo: {
@@ -40,7 +40,7 @@ const thai = {
       },
       translated: {
         title: 'แปลภาษา',
-        text: 'ได้รับการแปลเป็นภาษาต่างๆมากกว่า 20 ภาษา'
+        text: 'ได้รับการแปลเป็น 20 ภาษา'
       }
     },
     description: {

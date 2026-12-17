@@ -5,7 +5,7 @@ const french = {
   },
   seo: {
     keywords:
-      'big five personality test, big 5 personality test, b5 test, bigfive test, personality traits, bigfive, compare, free, jordan peterson'
+      'big five personality test, big 5 personality test, b5 test, bigfive test, personality traits, bigfive, compare, free'
   },
   frontpage: {
     seo: {
@@ -41,7 +41,7 @@ const french = {
       },
       translated: {
         title: 'Traduit',
-        text: 'Traduit dans plus de 20 langues.'
+        text: 'Traduit dans 20 langues.'
       }
     },
     description: {

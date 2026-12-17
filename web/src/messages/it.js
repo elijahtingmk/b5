@@ -5,7 +5,7 @@ const italian = {
   },
   seo: {
     keywords:
-      'Test di personalità dei Big Five, Test di personalità Big 5, test b5, test Big Five, comparare, gratuito, jordan peterson'
+      'Test di personalità dei Big Five, Test di personalità Big 5, test b5, test Big Five, comparare, gratuito'
   },
   frontpage: {
     seo: {
@@ -40,7 +40,7 @@ const italian = {
       },
       translated: {
         title: 'Tradotto',
-        text: 'Tradotto in oltre 20 lingue.'
+        text: 'Tradotto in 20 lingue.'
       }
     },
     description: {

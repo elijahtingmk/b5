@@ -5,7 +5,7 @@ const portuguese = {
   },
   seo: {
     keywords:
-      'teste de personalidade big five, teste de personalidade big 5, teste b5, teste bigfive, traços de personalidade, bigfive, comparar, gratuito, jordan peterson'
+      'teste de personalidade big five, teste de personalidade big 5, teste b5, teste bigfive, traços de personalidade, bigfive, comparar, gratuito'
   },
   frontpage: {
     seo: {
@@ -42,7 +42,7 @@ const portuguese = {
       },
       translated: {
         title: 'Traduzido',
-        text: 'Traduzido para mais de 20 idiomas.'
+        text: 'Traduzido para 20 idiomas.'
       }
     },
     description: {

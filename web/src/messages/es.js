@@ -5,7 +5,7 @@ const spanish = {
   },
   seo: {
     keywords:
-      'test de personalidad Big Five, test de personalidad Big Five, test b5, test Big Five, rasgos de personalidad, Big Five, comparar, gratis, jordan peterson'
+      'test de personalidad Big Five, test de personalidad Big Five, test b5, test Big Five, rasgos de personalidad, Big Five, comparar, gratis'
   },
   frontpage: {
     seo: {
@@ -40,7 +40,7 @@ const spanish = {
       },
       translated: {
         title: 'Traducido',
-        text: 'Traducido a más de 20 idiomas.'
+        text: 'Traducido a 20 idiomas.'
       }
     },
     description: {

@@ -5,7 +5,7 @@ const finnish = {
   },
   seo: {
     keywords:
-      'iso viisi persoonallisuustesti, iso 5 persoonallisuustesti, b5-testi, bigfive-testi, persoonallisuuden piirteet, bigfive, vertaa, ilmainen, Jordan Peterson '
+      'iso viisi persoonallisuustesti, iso 5 persoonallisuustesti, b5-testi, bigfive-testi, persoonallisuuden piirteet, bigfive, vertaa, ilmainen'
   },
   frontpage: {
     seo: {
@@ -40,7 +40,7 @@ const finnish = {
       },
       translated: {
         title: 'Käännetty',
-        text: 'Käännetty yli 20 kielelle.'
+        text: 'Käännetty 20 kielelle.'
       }
     },
     description: {
