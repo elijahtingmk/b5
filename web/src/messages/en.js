@@ -41,7 +41,7 @@ const english = {
       },
       translated: {
         title: 'Translated',
-        text: 'Translated to over 20 languages.'
+        text: 'Translated to 20 languages.'
       }
     },
     description: {

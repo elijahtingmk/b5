@@ -40,7 +40,7 @@ const arabic = {
       },
       translated: {
         title: 'مترجم',
-        text: 'الاختبار مترجم إلى أكثر من ٢٠ لغة.'
+        text: 'الاختبار مترجم إلى ٢٠ لغة.'
       }
     },
     description: {

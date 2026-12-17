@@ -39,7 +39,7 @@ const hindi = {
       },
       translated: {
         title: 'अनूदित',
-        text: '20 से अधिक भाषाओं में अनुवादित.'
+        text: '20 भाषाओं में अनुवादित.'
       }
     },
     description: {

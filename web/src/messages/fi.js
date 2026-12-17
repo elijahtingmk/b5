@@ -40,7 +40,7 @@ const finnish = {
       },
       translated: {
         title: 'Käännetty',
-        text: 'Käännetty yli 20 kielelle.'
+        text: 'Käännetty 20 kielelle.'
       }
     },
     description: {

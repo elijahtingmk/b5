@@ -42,7 +42,7 @@ const deutsh = {
       },
       translated: {
         title: 'Übersetzung',
-        text: 'Übersetzt in über 20 Sprachen.'
+        text: 'Übersetzt in 20 Sprachen.'
       }
     },
     description: {

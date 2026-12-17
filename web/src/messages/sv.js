@@ -40,7 +40,7 @@ const svenska = {
       },
       translated: {
         title: 'Översättningar',
-        text: 'Testet har översatts till mer än 20 språk.'
+        text: 'Testet har översatts till 20 språk.'
       }
     },
     description: {

@@ -41,7 +41,7 @@ const indonesian = {
       },
       translated: {
         title: 'Diterjemahkan',
-        text: 'Diterjemahkan ke lebih dari 20 bahasa.'
+        text: 'Diterjemahkan ke 20 bahasa.'
       }
     },
     description: {

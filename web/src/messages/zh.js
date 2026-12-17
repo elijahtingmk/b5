@@ -39,7 +39,7 @@ const chinese = {
       },
       translated: {
         title: '已翻译',
-        text: '翻译成 20 多种语言。'
+        text: '翻译成 20 种语言。'
       }
     },
     description: {

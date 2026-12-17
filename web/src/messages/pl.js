@@ -42,7 +42,7 @@ const polish = {
       },
       translated: {
         title: 'Przetłumaczony',
-        text: 'Przetłumaczony na ponad 20 języków.'
+        text: 'Przetłumaczony na 20 języków.'
       }
     },
     description: {

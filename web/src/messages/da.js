@@ -41,7 +41,7 @@ const dansk = {
       },
       translated: {
         title: 'Oversættelse',
-        text: 'Testen er blevet oversat til mere end 20 sprog.'
+        text: 'Testen er blevet oversat til 20 sprog.'
       }
     },
     description: {

@@ -41,7 +41,7 @@ const ukrainian = {
       },
       translated: {
         title: 'Перекладений',
-        text: 'Перекладений більш ніж на 20 мов.'
+        text: 'Перекладений на 20 мов.'
       }
     },
     description: {

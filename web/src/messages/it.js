@@ -40,7 +40,7 @@ const italian = {
       },
       translated: {
         title: 'Tradotto',
-        text: 'Tradotto in oltre 20 lingue.'
+        text: 'Tradotto in 20 lingue.'
       }
     },
     description: {

@@ -40,7 +40,7 @@ const japanese = {
       },
       translated: {
         title: '翻訳済み',
-        text: '20以上の言語に翻訳されています。'
+        text: '20の言語に翻訳されています。'
       }
     },
     description: {

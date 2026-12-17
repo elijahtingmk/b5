@@ -40,7 +40,7 @@ const icelandic = {
       },
       translated: {
         title: 'Translated',
-        text: 'Þýtt á yfir 20 tungumál.'
+        text: 'Þýtt á 20 tungumál.'
       }
     },
     description: {

@@ -40,7 +40,7 @@ const spanish = {
       },
       translated: {
         title: 'Traducido',
-        text: 'Traducido a más de 20 idiomas.'
+        text: 'Traducido a 20 idiomas.'
       }
     },
     description: {

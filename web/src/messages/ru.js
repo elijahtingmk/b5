@@ -42,7 +42,7 @@ const russian = {
       },
       translated: {
         title: 'Перевод',
-        text: 'Переведен более чем на 20 языков.'
+        text: 'Переведен на 20 языков.'
       }
     },
     description: {
