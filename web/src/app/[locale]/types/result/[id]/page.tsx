@@ -6,6 +6,13 @@ import { heading, title } from '@/components/primitives';
 import { TYPES_SITE_ORIGIN } from '@/config/enquiry';
 import { pageMeta } from '@/lib/page-meta';
 import { typeDetailParts } from '@/lib/type-share';
+import { PaidBookingCta } from '@/components/paid-booking-cta';
+import {
+  careerDirectDetailsUrl,
+  careerDirectionWhatsApp,
+  wpb5DebriefWhatsApp,
+  wpb5DetailsUrl
+} from '@/config/booking';
 
 export async function generateMetadata(props: {
   params: Promise<{ id: string; locale: string }>;
@@ -85,6 +92,24 @@ export default async function TypeResultPage(props: Props) {
         </a>
         .
       </p>
+
+      <PaidBookingCta
+        heading='Next step'
+        intro='If you want a paid consultation that uses a workplace or career assessment, book on WhatsApp.'
+        offers={[
+          {
+            buttonLabel: 'Book a WPB5 Leadership Debrief (from RM1,200)',
+            whatsappHref: wpb5DebriefWhatsApp,
+            detailsHref: wpb5DetailsUrl('big5-types-result')
+          },
+          {
+            buttonLabel:
+              'Book Career Direction (Student RM650 · Adult RM1,800)',
+            whatsappHref: careerDirectionWhatsApp,
+            detailsHref: careerDirectDetailsUrl('big5-types-result')
+          }
+        ]}
+      />
     </section>
   );
 }

@@ -15,6 +15,13 @@ import ShareBar from '@/components/share-bar';
 import { DomainTabs } from './domain-tabs';
 import { LeadForm } from './lead-form';
 import { Chip } from '@nextui-org/react';
+import { PaidBookingCta } from '@/components/paid-booking-cta';
+import {
+  careerDirectDetailsUrl,
+  careerDirectionWhatsApp,
+  wpb5DebriefWhatsApp,
+  wpb5DetailsUrl
+} from '@/config/booking';
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: string; id: string }>;
@@ -118,6 +125,23 @@ const Results = ({ report, showExpanded, locale }: ResultsProps) => {
         results={report.results}
         showExpanded={!!showExpanded}
         scoreText={t('score')}
+      />
+      <PaidBookingCta
+        heading='Next step'
+        intro='If you want a paid consultation that uses a workplace or career assessment, book on WhatsApp.'
+        offers={[
+          {
+            buttonLabel: 'Book a WPB5 Leadership Debrief (from RM1,200)',
+            whatsappHref: wpb5DebriefWhatsApp,
+            detailsHref: wpb5DetailsUrl('big5-result')
+          },
+          {
+            buttonLabel:
+              'Book Career Direction (Student RM650 · Adult RM1,800)',
+            whatsappHref: careerDirectionWhatsApp,
+            detailsHref: careerDirectDetailsUrl('big5-result')
+          }
+        ]}
       />
       <p className='text-center mt-10 print:hidden'>
         {t('typesLead')}{' '}

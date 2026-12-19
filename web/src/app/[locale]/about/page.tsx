@@ -6,6 +6,7 @@ import { Link } from '@/navigation';
 import { practitioner } from '@/config/consent';
 import { siteConfig } from '@/config/site';
 import { pageMeta } from '@/lib/page-meta';
+import { earnedLeadershipUrl, workplaceBigFiveUrl } from '@/config/booking';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -92,8 +93,15 @@ export default async function AboutPage(props: Props) {
           <a href='https://drelijah.org/career-direct' className='underline'>
             Career Direct®
           </a>
-          . For a lower-cost option, coaching can build on your results from
-          these free tools instead.
+          . See{' '}
+          <a href={earnedLeadershipUrl} className='underline'>
+            Earned Leadership
+          </a>{' '}
+          and{' '}
+          <a href={workplaceBigFiveUrl} className='underline'>
+            Workplace Big Five
+          </a>
+          .
         </p>
         <p>
           Questions? Read the{' '}

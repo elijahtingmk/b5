@@ -13,7 +13,6 @@ import {
   PlusLinearIcon
 } from '@/components/icons';
 import { ArrowRightIcon } from '@/components/icons';
-import { siteConfig } from '@/config/site';
 import { compareDesc } from 'date-fns';
 import { allPosts } from 'contentlayer/generated';
 import { PostCard } from '@/components/post-card';
@@ -26,6 +25,7 @@ import { Chip, Tooltip } from '@nextui-org/react';
 import NextLink from 'next/link';
 import { Link as LocaleLink } from '@/navigation';
 import { Translated } from '@/components/translated';
+import { earnedLeadershipUrl, workplaceBigFiveUrl } from '@/config/booking';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -135,11 +135,20 @@ export default function Home(props: Props) {
                   }),
                   'md:w-auto'
                 )}
-                href={siteConfig.links.practice}
+                href={earnedLeadershipUrl}
               >
                 Coaching with Dr Elijah Ting, ED – L&D
               </Link>
             </div>
+            <p className='text-center text-default-600'>
+              <a href={earnedLeadershipUrl} className='underline'>
+                Earned Leadership
+              </a>
+              {' · '}
+              <a href={workplaceBigFiveUrl} className='underline'>
+                Workplace Big Five
+              </a>
+            </p>
             <p className='text-center text-default-600'>
               Choosing a career direction? Try the{' '}
               <LocaleLink href='/riasec' className='underline'>

@@ -44,28 +44,26 @@ export const LeadForm = ({
   }, [resultId, test]);
 
   return (
-    <Card className='mt-16 print:hidden' shadow='sm'>
-      <CardBody className='gap-4 p-6'>
-        <h2 className='text-2xl font-semibold'>
+    <Card className='mt-8 print:hidden border border-default-200' shadow='none'>
+      <CardBody className='gap-3 p-5'>
+        <h2 className='text-lg font-medium text-default-700'>
           Want to talk through your profile?
         </h2>
         {test === 'riasec' ? (
-          <p className='text-default-600'>
+          <p className='text-small text-default-500'>
             Interest areas are a starting point, not a verdict. In 1:1 career
             coaching, {practitioner.displayName} normally uses the Career
-            Direct® assessment. For a lower-cost option, coaching can build on
-            these results instead, weighing your interests against your
-            strengths, values and the options open to you. Leave your details if
-            you would like to hear more. This is optional, and your results stay
-            available either way.
+            Direct® assessment, weighing your interests against your strengths,
+            values and the options open to you. Leave your details if you would
+            like to hear more. This is optional, and your results stay available
+            either way.
           </p>
         ) : (
-          <p className='text-default-600'>
+          <p className='text-small text-default-500'>
             This free snapshot uses public-domain IPIP Big Five items. In 1:1
             leadership and career coaching, {practitioner.displayName} normally
-            uses the WorkPlace Big Five Profile®. For a lower-cost option,
-            coaching can build on these results instead. Leave your details if
-            you would like to hear more. This is optional, and your results stay
+            uses the WorkPlace Big Five Profile®. Leave your details if you
+            would like to hear more. This is optional, and your results stay
             available either way.
           </p>
         )}
@@ -148,7 +146,7 @@ export const LeadForm = ({
             <div>
               <Button
                 type='submit'
-                color='primary'
+                variant='bordered'
                 isLoading={pending}
                 isDisabled={!contactConsent}
               >
