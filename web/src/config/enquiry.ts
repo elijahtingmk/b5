@@ -53,7 +53,26 @@ export const needs = {
   bigfive: 'Big Five assessment',
   coaching: '1:1 coaching',
   'career-direct': 'Career & Role-Fit Advisory (Career Direct®)',
-  unsure: 'Not sure yet'
+  unsure: 'Not sure yet',
+  // Current drelijah.org/contact options. Labels are accepted as posted
+  // values, and the kebab-case ids match the existing form convention.
+  'Earned Leadership 30-Day Decision Sprint':
+    'Earned Leadership 30-Day Decision Sprint',
+  'Earned Leadership Monthly Coaching Retainer':
+    'Earned Leadership Monthly Coaching Retainer',
+  'WPB5 Leadership Debrief': 'WPB5 Leadership Debrief',
+  'Career Direction (Working Adult)': 'Career Direction (Working Adult)',
+  'Career Direction (Student / Young Adult)':
+    'Career Direction (Student / Young Adult)',
+  'Employer training / PRisMA (ECS)': 'Employer training / PRisMA (ECS)',
+  'Not sure': 'Not sure',
+  'earned-leadership-sprint': 'Earned Leadership 30-Day Decision Sprint',
+  'earned-leadership-retainer': 'Earned Leadership Monthly Coaching Retainer',
+  'wpb5-debrief': 'WPB5 Leadership Debrief',
+  'career-direction-adult': 'Career Direction (Working Adult)',
+  'career-direction-student': 'Career Direction (Student / Young Adult)',
+  'employer-training': 'Employer training / PRisMA (ECS)',
+  'not-sure': 'Not sure'
 } as const;
 
 export const sizes = {

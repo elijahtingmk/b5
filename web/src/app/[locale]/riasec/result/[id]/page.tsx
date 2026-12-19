@@ -13,6 +13,11 @@ import {
 import { Link } from '@/navigation';
 import { LeadForm } from '../../../result/[id]/lead-form';
 import { pageMeta } from '@/lib/page-meta';
+import { PaidBookingCta } from '@/components/paid-booking-cta';
+import {
+  careerDirectDetailsUrl,
+  riasecCareerDirectionWhatsApp
+} from '@/config/booking';
 
 export async function generateMetadata(props: {
   params: Promise<{ id: string; locale: string }>;
@@ -193,13 +198,18 @@ export default async function RiasecResultPage(props: Props) {
         </Link>
         .
       </p>
-      <p className='mt-4 text-default-600'>
-        Facing a course, career or role decision? Elijah offers{' '}
-        <ExternalLink href='https://drelijah.org/career-direct'>
-          Career &amp; Role-Fit Advisory (Career Direct®)
-        </ExternalLink>
-        , a fuller assessment with a consultation.
-      </p>
+      <PaidBookingCta
+        heading='Book Career Direction'
+        intro='If you want a paid consultation that uses a fuller career assessment, book on WhatsApp.'
+        offers={[
+          {
+            buttonLabel:
+              'Book Career Direction (Student RM650 · Adult RM1,800)',
+            whatsappHref: riasecCareerDirectionWhatsApp,
+            detailsHref: careerDirectDetailsUrl('riasec-result')
+          }
+        ]}
+      />
 
       <LeadForm resultId={report.id} locale={locale} test='riasec' />
       <OnetAttribution />
