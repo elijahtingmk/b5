@@ -16,7 +16,7 @@ export type Language = {
 
 export const languages: Language[] = [
   { code: 'en', name: 'English', countryCode: 'us', map: ['en-GB'] },
-  { code: 'ar', name: 'Arabic', map: ['ar-sa'] },
+  { code: 'ar', name: 'Arabic', countryCode: 'sa', map: ['ar-sa'] },
   { code: 'de', name: 'German', countryCode: 'de', map: ['de-DE'] },
   {
     code: 'es',
