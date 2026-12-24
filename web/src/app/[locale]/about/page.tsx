@@ -49,8 +49,9 @@ export default async function AboutPage(props: Props) {
           <a href={practitioner.website} className='underline'>
             {practitioner.fullName}
           </a>
-          , a leadership, workplace resilience and psychosocial safety
-          practitioner based in {practitioner.location}.
+          , who offers 1:1 executive coaching, leadership debriefs and career
+          direction. The practice is based in {practitioner.location}, and works
+          online with clients worldwide.
         </p>
         <p>
           The{' '}
