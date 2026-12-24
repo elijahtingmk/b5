@@ -23,6 +23,23 @@ const currentContact = [
   'Not sure'
 ];
 
+// Option values in drelijah.org/contact.html. A value missing from `needs`
+// makes the Worker reject the whole enquiry.
+const contactValues = [
+  'earned-leadership-sprint',
+  'earned-leadership-retainer',
+  'wpb5-debrief',
+  'career-direction-adult',
+  'career-direction-student',
+  'unsure'
+];
+
+test('enquiry needs accept every option value posted by the contact page', () => {
+  for (const value of contactValues) {
+    assert.ok(Object.hasOwn(needs, value), value);
+  }
+});
+
 test('enquiry needs keep the previous options and accept the current contact options', () => {
   for (const id of existing) {
     assert.equal(typeof needs[id], 'string', id);

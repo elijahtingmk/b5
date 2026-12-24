@@ -4,7 +4,7 @@
 
 // Version of the drelijah.org privacy notice shown beside the form; stored
 // with each enquiry. Change it when that notice changes.
-export const MAIN_SITE_NOTICE_VERSION = '2026-10-21';
+export const MAIN_SITE_NOTICE_VERSION = '2026-12-24';
 
 // Stored on ECS rows so they are not recorded as the drelijah.org notice.
 export const ECS_NOTICE_VERSION = 'ecs';

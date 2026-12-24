@@ -7,7 +7,7 @@ export default function FaqPage() {
   const faq = [
     {
       question: 'Who runs this site?',
-      answer: `${practitioner.fullName}, a leadership, workplace resilience and psychosocial safety practitioner in ${practitioner.location}. See ${practitioner.website}.`
+      answer: `${practitioner.fullName}, who offers 1:1 executive coaching, leadership debriefs and career direction. The practice is based in ${practitioner.location}, and works online with clients worldwide. See ${practitioner.website}.`
     },
     {
       question: 'Is this a clinical or diagnostic test?',

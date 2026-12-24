@@ -2,14 +2,14 @@ import { MetadataRoute } from 'next';
 import { hreflangLanguages, pageUrl } from '@/lib/indexing';
 
 // Fixed content dates, not the build clock. Home, test, RIASEC and about
-// changed with the public copy on 2026-12-14. FAQ and privacy keep the date
-// of their last content commit.
+// changed with the public copy on 2026-12-14. About and FAQ changed again on
+// 2026-12-24. Privacy keeps the date of its last content commit.
 const LAST_MODIFIED: Record<string, string> = {
   '': '2026-12-14',
   '/test': '2026-12-14',
   '/riasec': '2026-12-14',
-  '/about': '2026-12-14',
-  '/faq': '2026-12-07',
+  '/about': '2026-12-24',
+  '/faq': '2026-12-24',
   '/privacy': '2026-12-07'
 };
 
