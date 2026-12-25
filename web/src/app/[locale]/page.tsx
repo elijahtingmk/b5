@@ -25,7 +25,7 @@ import { Chip, Tooltip } from '@nextui-org/react';
 import NextLink from 'next/link';
 import { Link as LocaleLink } from '@/navigation';
 import { Translated } from '@/components/translated';
-import { earnedLeadershipUrl, workplaceBigFiveUrl } from '@/config/booking';
+import { bigFiveDebriefUrl, earnedLeadershipUrl } from '@/config/booking';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -35,7 +35,7 @@ const HOME_DESCRIPTION =
   'Take a free Big Five personality test from Dr Elijah Ting, ED – L&D. Learn your traits and compare with people you know.';
 
 const HOME_INTRO =
-  'This free Big Five personality test uses 120 public-domain statements from the IPIP-NEO-120 inventory and takes about 10 minutes. You receive a snapshot of five broad traits (Openness, Conscientiousness, Extraversion, Agreeableness and Neuroticism) and the six facets within each. It is offered by Dr Elijah Ting (Executive Doctorate in L&D), who uses personality and career tools in leadership and career coaching.';
+  'This free Big Five personality test uses 120 public-domain statements from the IPIP-NEO-120 inventory and takes about 10 minutes. You receive a snapshot of five broad traits (Openness, Conscientiousness, Extraversion, Agreeableness and Neuroticism) and the six facets within each. It is offered by Dr Elijah Ting (Executive Doctorate in L&D), who uses personality and career tools in 1:1 leadership and career coaching online worldwide.';
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { locale } = await props.params;
@@ -142,11 +142,11 @@ export default function Home(props: Props) {
             </div>
             <p className='text-center text-default-600'>
               <a href={earnedLeadershipUrl} className='underline'>
-                Earned Leadership
+                Earned Leadership™ 1:1 Coaching
               </a>
               {' · '}
-              <a href={workplaceBigFiveUrl} className='underline'>
-                Workplace Big Five
+              <a href={bigFiveDebriefUrl} className='underline'>
+                Big Five Leadership Debrief
               </a>
             </p>
             <p className='text-center text-default-600'>

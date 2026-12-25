@@ -52,17 +52,18 @@ export const LeadForm = ({
         {test === 'riasec' ? (
           <p className='text-small text-default-500'>
             Interest areas are a starting point, not a verdict. In 1:1 career
-            coaching, {practitioner.displayName} normally uses the Career
-            Direct® assessment, weighing your interests against your strengths,
-            values and the options open to you. Leave your details if you would
-            like to hear more. This is optional, and your results stay available
-            either way.
+            coaching online worldwide, {practitioner.displayName} normally uses
+            the Career Direct® assessment, weighing your interests against your
+            strengths, values and the options open to you. Leave your details if
+            you would like to hear more. This is optional, and your results stay
+            available either way.
           </p>
         ) : (
           <p className='text-small text-default-500'>
-            This free snapshot uses public-domain IPIP Big Five items. In 1:1
-            leadership and career coaching, {practitioner.displayName} normally
-            uses the WorkPlace Big Five Profile®. Leave your details if you
+            This free snapshot uses public-domain IPIP Big Five items. If you
+            want a 1:1 leadership interpretation of your 5-domain / 30-facet
+            profile, {practitioner.displayName} offers a Big Five Leadership
+            Debrief (from RM1,200), online worldwide. Leave your details if you
             would like to hear more. This is optional, and your results stay
             available either way.
           </p>

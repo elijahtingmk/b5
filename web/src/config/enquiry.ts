@@ -60,7 +60,10 @@ export const needs = {
     'Earned Leadership 30-Day Decision Sprint',
   'Earned Leadership Monthly Coaching Retainer':
     'Earned Leadership Monthly Coaching Retainer',
-  'WPB5 Leadership Debrief': 'WPB5 Leadership Debrief',
+  'Big Five Leadership Debrief': 'Big Five Leadership Debrief',
+  // Previous contact-form label. Still accepted so a cached drelijah.org
+  // form does not fail; stored and emailed under the current offer name.
+  'WPB5 Leadership Debrief': 'Big Five Leadership Debrief',
   'Career Direction (Working Adult)': 'Career Direction (Working Adult)',
   'Career Direction (Student / Young Adult)':
     'Career Direction (Student / Young Adult)',
@@ -68,7 +71,8 @@ export const needs = {
   'Not sure': 'Not sure',
   'earned-leadership-sprint': 'Earned Leadership 30-Day Decision Sprint',
   'earned-leadership-retainer': 'Earned Leadership Monthly Coaching Retainer',
-  'wpb5-debrief': 'WPB5 Leadership Debrief',
+  'big-five-debrief': 'Big Five Leadership Debrief',
+  'wpb5-debrief': 'Big Five Leadership Debrief',
   'career-direction-adult': 'Career Direction (Working Adult)',
   'career-direction-student': 'Career Direction (Student / Young Adult)',
   'employer-training': 'Employer training / PRisMA (ECS)',
