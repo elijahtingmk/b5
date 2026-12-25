@@ -6,7 +6,7 @@ import { Link } from '@/navigation';
 import { practitioner } from '@/config/consent';
 import { siteConfig } from '@/config/site';
 import { pageMeta } from '@/lib/page-meta';
-import { earnedLeadershipUrl, workplaceBigFiveUrl } from '@/config/booking';
+import { bigFiveDebriefUrl, earnedLeadershipUrl } from '@/config/booking';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -27,7 +27,7 @@ export async function generateMetadata(props: {
       locale === 'en'
         ? 'About the Big Five test and career checklist'
         : t('about'),
-    description: `A free Big Five personality snapshot and career interest checklist offered by ${practitioner.displayName}, ${practitioner.location}.`
+    description: `A free Big Five personality snapshot and career interest checklist offered by ${practitioner.displayName}, online worldwide.`
   });
 }
 
@@ -50,8 +50,8 @@ export default async function AboutPage(props: Props) {
             {practitioner.fullName}
           </a>
           , who offers 1:1 executive coaching, leadership debriefs and career
-          direction. The practice is based in {practitioner.location}, and works
-          online with clients worldwide.
+          direction online worldwide, with cross-cultural and international
+          leaders.
         </p>
         <p>
           The{' '}
@@ -89,18 +89,19 @@ export default async function AboutPage(props: Props) {
         <p>
           Both are self-reflection tools. They are not clinical or diagnostic
           assessments, and they should not be used for hiring or employment
-          decisions. In leadership and career coaching, Elijah normally uses the
-          WorkPlace Big Five Profile® and{' '}
+          decisions. For a 1:1 leadership interpretation of this 5-domain /
+          30-facet profile, see the{' '}
+          <a href={bigFiveDebriefUrl} className='underline'>
+            Big Five Leadership Debrief
+          </a>{' '}
+          (from RM1,200, online worldwide). In career coaching online worldwide,
+          Elijah normally uses{' '}
           <a href='https://drelijah.org/career-direct' className='underline'>
             Career Direct®
           </a>
-          . See{' '}
+          . See also{' '}
           <a href={earnedLeadershipUrl} className='underline'>
-            Earned Leadership
-          </a>{' '}
-          and{' '}
-          <a href={workplaceBigFiveUrl} className='underline'>
-            Workplace Big Five
+            Earned Leadership™ 1:1 Coaching
           </a>
           .
         </p>

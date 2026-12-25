@@ -16,7 +16,7 @@ const existing = [
 const currentContact = [
   'Earned Leadership 30-Day Decision Sprint',
   'Earned Leadership Monthly Coaching Retainer',
-  'WPB5 Leadership Debrief',
+  'Big Five Leadership Debrief',
   'Career Direction (Working Adult)',
   'Career Direction (Student / Young Adult)',
   'Employer training / PRisMA (ECS)',
@@ -28,6 +28,7 @@ const currentContact = [
 const contactValues = [
   'earned-leadership-sprint',
   'earned-leadership-retainer',
+  'big-five-debrief',
   'wpb5-debrief',
   'career-direction-adult',
   'career-direction-student',
@@ -48,4 +49,10 @@ test('enquiry needs keep the previous options and accept the current contact opt
   for (const label of currentContact) {
     assert.equal(needs[label], label);
   }
+});
+
+test('legacy WPB5 contact values still resolve to the current debrief label', () => {
+  assert.equal(needs['WPB5 Leadership Debrief'], 'Big Five Leadership Debrief');
+  assert.equal(needs['wpb5-debrief'], 'Big Five Leadership Debrief');
+  assert.equal(needs['big-five-debrief'], 'Big Five Leadership Debrief');
 });

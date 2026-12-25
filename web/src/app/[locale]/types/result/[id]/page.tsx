@@ -8,10 +8,11 @@ import { pageMeta } from '@/lib/page-meta';
 import { typeDetailParts } from '@/lib/type-share';
 import { PaidBookingCta } from '@/components/paid-booking-cta';
 import {
+  bigFiveDebriefDetailsUrl,
+  bigFiveDebriefWhatsApp,
   careerDirectDetailsUrl,
   careerDirectionWhatsApp,
-  wpb5DebriefWhatsApp,
-  wpb5DetailsUrl
+  earnedLeadershipUrl
 } from '@/config/booking';
 
 export async function generateMetadata(props: {
@@ -95,12 +96,12 @@ export default async function TypeResultPage(props: Props) {
 
       <PaidBookingCta
         heading='Next step'
-        intro='If you want a paid consultation that uses a workplace or career assessment, book on WhatsApp.'
+        intro='If you want a paid 1:1 leadership interpretation of a Big Five profile, or a career consultation, book on WhatsApp. Sessions are online worldwide.'
         offers={[
           {
-            buttonLabel: 'Book a WPB5 Leadership Debrief (from RM1,200)',
-            whatsappHref: wpb5DebriefWhatsApp,
-            detailsHref: wpb5DetailsUrl('big5-types-result')
+            buttonLabel: 'Book a Big Five Leadership Debrief (from RM1,200)',
+            whatsappHref: bigFiveDebriefWhatsApp,
+            detailsHref: bigFiveDebriefDetailsUrl('big5-types-result')
           },
           {
             buttonLabel:
@@ -110,6 +111,13 @@ export default async function TypeResultPage(props: Props) {
           }
         ]}
       />
+      <p className='text-center mt-6 text-default-600'>
+        For ongoing 1:1 coaching online worldwide, see{' '}
+        <a href={earnedLeadershipUrl} className='underline'>
+          Earned Leadership™ 1:1 Coaching
+        </a>
+        .
+      </p>
     </section>
   );
 }

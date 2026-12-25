@@ -200,7 +200,7 @@ export default async function RiasecResultPage(props: Props) {
       </p>
       <PaidBookingCta
         heading='Book Career Direction'
-        intro='If you want a paid consultation that uses a fuller career assessment, book on WhatsApp.'
+        intro='If you want a paid consultation that uses a fuller career assessment, book on WhatsApp. Sessions are online worldwide.'
         offers={[
           {
             buttonLabel:
