@@ -54,7 +54,7 @@ export default function PrivacyPage() {
       <div lang='en'>
         <Section heading='Who we are'>
           <p>
-            This site is run by {practitioner.name} ({practitioner.legalName}),{' '}
+            This site is run by {practitioner.name}, {practitioner.legalName},{' '}
             {practitioner.location}. Contact: {mail}.
           </p>
         </Section>
@@ -159,8 +159,8 @@ export default function PrivacyPage() {
 
         <Section heading='Siapa kami'>
           <p>
-            Laman ini dikendalikan oleh {practitioner.name} (
-            {practitioner.legalName}), Sibu, Sarawak, Malaysia. Hubungi: {mail}.
+            Laman ini dikendalikan oleh {practitioner.name},{' '}
+            {practitioner.legalName}, Sibu, Sarawak, Malaysia. Hubungi: {mail}.
           </p>
         </Section>
 

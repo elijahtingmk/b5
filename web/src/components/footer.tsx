@@ -56,8 +56,8 @@ export default function Footer({ footerLinks }: FooterProps) {
         </ul>
       </div>
 
-      <div className='flex text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:py-2 mt-14 justify-center'>
-        © {year} {siteConfig.creator}. Built on the open-source&nbsp;
+      <p className='text-sm text-gray-500 mt-14 text-center px-2'>
+        © {year} {siteConfig.creator}. Built on the open-source{' '}
         <NextUILink
           isExternal
           size='sm'
@@ -65,9 +65,9 @@ export default function Footer({ footerLinks }: FooterProps) {
           className='text-gray-500'
         >
           bigfive-web
-        </NextUILink>
-        &nbsp;project.
-      </div>
+        </NextUILink>{' '}
+        project.
+      </p>
 
       <div className='mt-4 text-center'>
         <p className='text-sm font-semibold text-gray-600 dark:text-gray-300'>
