@@ -9,7 +9,7 @@ export async function generateMetadata(props: {
     path: '/faq',
     title: 'Frequently asked questions',
     description:
-      'Answers about the free Big Five test, results, and the career interest checklist from Dr Elijah Ting, ED – L&D.'
+      'Answers about the free Big Five test, results, and the career interest checklist from Dr Elijah Ting (Executive Doctorate in Learning & Development).'
   });
 }
 

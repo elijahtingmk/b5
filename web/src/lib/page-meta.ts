@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { basePath, siteConfig } from '@/config/site';
 import { canonicalUrl, hreflangLanguages } from '@/lib/indexing';
 
-const ogImage = {
+export const ogImage = {
   url: `${basePath}/og-image.png`,
-  alt: 'Big Five Snapshot by Dr Elijah Ting, ED – L&D · drelijah.org'
+  alt: 'Big Five Snapshot by Dr Elijah Ting (Executive Doctorate in Learning & Development) · drelijah.org'
 };
 
 export function metaDescription(description: string): string {

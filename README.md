@@ -4,7 +4,7 @@ Website for five factor model of personality based on work from [IPIP-NEO-PI](ht
 
 Tests and evaluation is gathered from [ipip.ori.org](http://ipip.ori.org).
 
-This copy is run by [Elijah Ting, ED – L&D](https://drelijah.org). It runs on
+This copy is run by [Dr Elijah Ting (Executive Doctorate in Learning & Development)](https://drelijah.org). It runs on
 **Cloudflare Workers**, with every submitted test result stored in a
 **Cloudflare D1** database so results can be opened again later by their ID.
 Visitors can optionally leave their details on the results page to hear about

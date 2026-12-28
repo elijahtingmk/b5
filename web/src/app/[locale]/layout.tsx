@@ -8,6 +8,7 @@ import Footer from '@/components/footer';
 import { ThemeProviderProps } from 'next-themes/dist/types';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { basePath, getNavItems, locales, siteConfig } from '@/config/site';
+import { ogImage } from '@/lib/page-meta';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { isRtlLang } from 'rtl-detect';
@@ -53,10 +54,7 @@ export async function generateMetadata(props: {
       url: basePath,
       title: t('seo.title'),
       description: t('seo.description'),
-      images: {
-        url: `${basePath}/og-image.png`,
-        alt: 'Big Five Snapshot by Dr Elijah Ting, ED – L&D · drelijah.org'
-      }
+      images: ogImage
     },
     twitter: {
       title: t('seo.title'),
@@ -64,10 +62,7 @@ export async function generateMetadata(props: {
       description: t('seo.description'),
       site: basePath,
       creator: siteConfig.creator,
-      images: {
-        url: `${basePath}/og-image.png`,
-        alt: 'Big Five Snapshot by Dr Elijah Ting, ED – L&D · drelijah.org'
-      }
+      images: ogImage
     }
   };
 }

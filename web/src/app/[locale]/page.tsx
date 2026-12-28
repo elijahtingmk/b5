@@ -32,10 +32,10 @@ interface Props {
 }
 
 const HOME_DESCRIPTION =
-  'Take a free Big Five personality test from Dr Elijah Ting, ED – L&D. Learn your traits and compare with people you know.';
+  'Take a free Big Five personality test from Dr Elijah Ting (Executive Doctorate in Learning & Development).';
 
 const HOME_INTRO =
-  'This free Big Five personality test uses 120 public-domain statements from the IPIP-NEO-120 inventory and takes about 10 minutes. You receive a snapshot of five broad traits (Openness, Conscientiousness, Extraversion, Agreeableness and Neuroticism) and the six facets within each. It is offered by Dr Elijah Ting (Executive Doctorate in L&D), who uses personality and career tools in 1:1 leadership and career coaching online worldwide.';
+  'This free Big Five personality test uses 120 public-domain statements from the IPIP-NEO-120 inventory and takes about 10 minutes. You receive a snapshot of five broad traits (Openness, Conscientiousness, Extraversion, Agreeableness and Neuroticism) and the six facets within each. It is offered by Dr Elijah Ting (Executive Doctorate in Learning & Development), who uses personality and career tools in 1:1 leadership and career coaching online worldwide.';
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { locale } = await props.params;
@@ -137,7 +137,7 @@ export default function Home(props: Props) {
                 )}
                 href={earnedLeadershipUrl}
               >
-                Coaching with Dr Elijah Ting, ED – L&D
+                Coaching with Dr Elijah Ting
               </Link>
             </div>
             <p className='text-center text-default-600'>
