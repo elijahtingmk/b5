@@ -2,6 +2,7 @@ import { Link as NextUILink } from '@nextui-org/link';
 import { Link } from '../navigation';
 
 import { Logo } from '@/components/icons';
+import { practitioner } from '@/config/consent';
 import { siteConfig } from '@/config/site';
 
 interface FooterProps {
@@ -68,11 +69,17 @@ export default function Footer({ footerLinks }: FooterProps) {
         &nbsp;project.
       </div>
 
-      <p className='text-sm text-gray-500 mt-4 text-center'>
-        Dr Elijah Ting holds an Executive Doctorate in Learning and Development
-        (ED – L&amp;D) from East Bridge University, a private university in
-        Paris.
-      </p>
+      <div className='mt-4 text-center'>
+        <p className='text-sm font-semibold text-gray-600 dark:text-gray-300'>
+          Dr Elijah Ting
+        </p>
+        <p className='text-sm italic text-gray-500'>
+          {practitioner.degreeLine}
+        </p>
+        <p className='text-sm text-gray-500 mt-2'>
+          East Bridge University, a private university in Paris.
+        </p>
+      </div>
     </footer>
   );
 }

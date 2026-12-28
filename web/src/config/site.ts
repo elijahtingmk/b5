@@ -56,7 +56,7 @@ export const locales = languages.map((lang) => lang.code) as string[];
 
 export const siteConfig = {
   name: 'Big Five Snapshot · drelijah.org',
-  creator: 'Dr Elijah Ting, ED – L&D',
+  creator: 'Dr Elijah Ting (Executive Doctorate in Learning & Development)',
   description:
     'Learn to know yourself better with a free, open-source personality test.',
   navItems: [

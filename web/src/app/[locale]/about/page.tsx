@@ -27,7 +27,7 @@ export async function generateMetadata(props: {
       locale === 'en'
         ? 'About the Big Five test and career checklist'
         : t('about'),
-    description: `A free Big Five personality snapshot and career interest checklist offered by ${practitioner.displayName}, online worldwide.`
+    description: `A free Big Five personality snapshot and career interest checklist offered by ${practitioner.displayName}.`
   });
 }
 
@@ -42,12 +42,14 @@ export default async function AboutPage(props: Props) {
     <>
       <div className='text-center justify-center mt-10'>
         <h1 className={title()}>About</h1>
+        <p className='mt-4 text-lg font-semibold'>Dr Elijah Ting</p>
+        <p className='italic text-default-600'>{practitioner.degreeLine}</p>
       </div>
       <div className='mt-2 text-medium lg:mt-4 lg:text-large space-y-4'>
         <p>
           These free tools are offered by{' '}
           <a href={practitioner.website} className='underline'>
-            {practitioner.fullName}
+            Dr Elijah Ting
           </a>
           , who offers 1:1 executive coaching, leadership debriefs and career
           direction online worldwide, with cross-cultural and international
