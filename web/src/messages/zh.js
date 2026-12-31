@@ -64,7 +64,7 @@ const chinese = {
   toolbar: {
     types_test: '16型人格测试',
     career_interests: 'Career interests',
-    home: '首頁',
+    home: '首页',
     result: '结果',
     compare: '比较',
     articles: '文章',
